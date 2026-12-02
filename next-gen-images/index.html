@@ -5,104 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next-Gen Images: handleiding</title>
 <meta name="description" content="Handleiding voor Next-Gen Images, de WordPress-plugin van STRYV die afbeeldingen omzet naar WebP en AVIF.">
-<style>
-:root {
-  --bg: #ffffff;
-  --surface: #f4f5f8;
-  --text: #0e0e12;
-  --muted: #4d5460;
-  --line: #d5d9e0;
-  --accent: #0e0e12;
-  --accent-text: #ffffff;
-  --note-bg: #f4f5f8;
-  --warn-bg: #fff6e0;
-  --warn-line: #e8c46a;
-  --code-bg: #eef0f3;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111111;
-    --surface: #1b1b1a;
-    --text: #f2f2f0;
-    --muted: #a3a39e;
-    --line: #2e2e2c;
-    --accent: #f2f2f0;
-    --accent-text: #111111;
-    --note-bg: #1b1b1a;
-    --warn-bg: #2a2310;
-    --warn-line: #7a6320;
-    --code-bg: #1f1f1d;
-  }
-  :root:not([data-theme="light"]) .logo { filter: invert(1); }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-
-.layout { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; }
-@media (max-width: 860px) { .layout { grid-template-columns: 1fr; gap: 0; } }
-
-nav.toc { position: sticky; top: 0; align-self: start; padding: 32px 0; max-height: 100vh; overflow-y: auto; }
-nav.toc .logo { height: 16px; width: auto; display: block; margin-bottom: 28px; }
-nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: 15px; }
-nav.toc li { margin: 0; }
-nav.toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; }
-nav.toc a:hover { color: var(--text); }
-@media (max-width: 860px) {
-  nav.toc { position: static; padding: 24px 0 8px; max-height: none; }
-  nav.toc ol { columns: 2; column-gap: 24px; }
-}
-
-main { padding: 32px 0 80px; min-width: 0; }
-header.hero { padding: 24px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
-.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; }
-.lead { font-size: 20px; color: var(--muted); margin: 0 0 24px; max-width: 38em; }
-.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 11px 20px; border-radius: 8px; border: 1px solid var(--accent); text-decoration: none; font-weight: 600; font-size: 16px; }
-.btn.primary { background: #c6ff3d; color: #0e0e12; }
-.btn.primary:hover { opacity: .88; }
-.btn.ghost:hover { background: var(--surface); }
-
-section { margin: 0 0 56px; }
-h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 16px; }
-h3 { font-size: 19px; margin: 28px 0 8px; }
-p { margin: 0 0 16px; max-width: 42em; }
-ul, ol.steps { margin: 0 0 16px; padding-left: 1.3em; max-width: 42em; }
-li { margin: 0 0 6px; }
-code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); padding: 2px 6px; border-radius: 5px; }
-pre { background: var(--code-bg); padding: 16px 18px; border-radius: 10px; overflow-x: auto; margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
-pre code { background: none; padding: 0; }
-
-.callout { background: var(--note-bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 0 0 20px; max-width: 42em; }
-.callout.warn { background: var(--warn-bg); border-color: var(--warn-line); }
-.callout p:last-child { margin-bottom: 0; }
-.callout strong:first-child { display: block; margin-bottom: 2px; }
-
-.table-wrap { overflow-x: auto; margin: 0 0 20px; }
-table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 16px; }
-th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-
-
-details { border-bottom: 1px solid var(--line); padding: 14px 0; max-width: 42em; }
-details summary { cursor: pointer; font-weight: 600; list-style: none; }
-details summary::-webkit-details-marker { display: none; }
-details summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
-details[open] summary::after { content: "−"; }
-details p { margin: 10px 0 0; }
-
-footer.site { border-top: 1px solid var(--line); padding: 28px 0 0; color: var(--muted); font-size: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-footer.site .logo { height: 13px; width: auto; }
-</style>
+<link rel="stylesheet" href="../assets/stryv-ds.css">
 </head>
 <body>
 <div class="layout">
@@ -110,18 +13,19 @@ footer.site .logo { height: 13px; width: auto; }
   <nav class="toc" aria-label="Inhoud">
     <a href="https://www.stryv.nl" aria-label="STRYV"><img class="logo" src="../assets/stryv-logo.svg" alt="STRYV"></a>
     <ol>
-      <li><a href="#wat">Wat het doet</a></li>
+      <li><a href="#wat-het-doet">Wat het doet</a></li>
       <li><a href="#installeren">Installeren</a></li>
-      <li><a href="#instellen">Instellingen</a></li>
+      <li><a href="#overzicht">Het scherm in vogelvlucht</a></li>
+      <li><a href="#instellingen">Instellingen</a></li>
       <li><a href="#avif">AVIF met WebP-terugval</a></li>
       <li><a href="#uploads">Nieuwe uploads</a></li>
       <li><a href="#bestaand">Bestaande afbeeldingen</a></li>
       <li><a href="#terugdraaien">Terugdraaien</a></li>
       <li><a href="#redirects">Redirects</a></li>
       <li><a href="#statistieken">Statistieken en dashboard</a></li>
-      <li><a href="#wpcli">WP-CLI</a></li>
+      <li><a href="#wp-cli">WP-CLI</a></li>
       <li><a href="#updates">Updates</a></li>
-      <li><a href="#problemen">Veelgestelde vragen</a></li>
+      <li><a href="#faq">Veelgestelde vragen</a></li>
       <li><a href="#verwijderen">Verwijderen</a></li>
       <li><a href="changelog/">Changelog</a></li>
     </ol>
@@ -130,30 +34,28 @@ footer.site .logo { height: 13px; width: auto; }
   <main>
     <header class="hero">
       <p class="eyebrow">Handleiding</p>
-      <h1>Next-Gen Images</h1>
+      <h1>Next-Gen Images<span class="ver">v1.9.0</span></h1>
       <p class="lead">Zet afbeeldingen om naar WebP of AVIF, zodat je WordPress-site sneller laadt, zonder dat je ze één voor één hoeft aan te passen.</p>
       <div class="buttons">
-        <a class="btn primary" href="https://github.com/stryv-nl/wp-next-gen-images/releases/latest">Download de plugin</a>
-        <a class="btn ghost" href="https://github.com/stryv-nl/wp-next-gen-images">Bekijk op GitHub</a>
-        <a class="btn ghost" href="changelog/">Changelog</a>
+        <a class="btn" href="changelog/">Changelog</a>
       </div>
     </header>
 
-    <section id="wat">
+    <section id="wat-het-doet">
       <h2>Wat het doet</h2>
-      <p>Foto's en afbeeldingen zijn meestal het zwaarste onderdeel van een pagina. WebP en AVIF zijn nieuwere formaten die bij dezelfde kwaliteit veel kleiner zijn dan JPEG en PNG. Next-Gen Images zet je afbeeldingen daar automatisch naartoe om.</p>
+      <p>Foto’s en afbeeldingen zijn meestal het zwaarste onderdeel van een pagina. WebP en AVIF zijn nieuwere formaten die bij dezelfde kwaliteit veel kleiner zijn dan JPEG en PNG. Next-Gen Images zet je afbeeldingen daar automatisch naartoe om.</p>
       <ul>
         <li><strong>Nieuwe uploads</strong> worden meteen omgezet, inclusief alle thumbnails die WordPress aanmaakt.</li>
-        <li><strong>Bestaande afbeeldingen</strong> zet je in één keer om, op de achtergrond. Alle verwijzingen in je pagina's worden vanzelf bijgewerkt.</li>
-        <li><strong>Te grote afbeeldingen</strong> worden verkleind (standaard maximaal 2560 pixels) en foto's blijven goed gedraaid.</li>
-        <li><strong>Oude links</strong> naar de .jpg of .png blijven werken dankzij automatische doorverwijzingen.</li>
+        <li><strong>Bestaande afbeeldingen</strong> zet je in één keer om, op de achtergrond. Alle verwijzingen in je pagina’s worden vanzelf bijgewerkt.</li>
+        <li>Te grote afbeeldingen worden verkleind (standaard maximaal 2560 pixels) en foto’s blijven goed gedraaid.</li>
+        <li>Oude links naar de <code>.jpg</code> of <code>.png</code> blijven werken dankzij automatische doorverwijzingen.</li>
         <li><strong>Terugdraaien</strong> kan als je het origineel hebt bewaard.</li>
         <li><strong>AVIF met WebP-terugval</strong> levert de kleinste bestanden aan browsers die dat aankunnen en WebP aan de rest.</li>
         <li><strong>Statistieken</strong> laten zien hoeveel ruimte je bespaart, op de instellingenpagina en in een blok op het WordPress-dashboard.</li>
       </ul>
       <div class="callout">
         <p><strong>Wat er niet gebeurt</strong>
-        Animated GIF's, SVG's en afbeeldingen die al WebP of AVIF zijn blijven ongemoeid. Alleen JPEG en PNG worden omgezet.</p>
+        Animated GIF’s, SVG’s en afbeeldingen die al WebP of AVIF zijn blijven ongemoeid. Alleen JPEG en PNG worden omgezet.</p>
       </div>
     </section>
 
@@ -166,38 +68,68 @@ footer.site .logo { height: 13px; width: auto; }
         <li>Een server met Imagick of GD die WebP kan maken. Voor AVIF moet de server ook AVIF ondersteunen. De plugin meldt het zelf als iets ontbreekt.</li>
       </ul>
       <h3>Stappen</h3>
+      <p>Next-Gen Images is er voor klanten van STRYV. Wij installeren de plugin voor je. Heb je het zipbestand (<code>next-gen-images.zip</code>) van ons gekregen en wil je hem zelf installeren? Dan werkt het zo:</p>
       <ol class="steps">
-        <li>Download <code>next-gen-images.zip</code> van de <a href="https://github.com/stryv-nl/wp-next-gen-images/releases/latest">laatste release</a>.</li>
-        <li>Ga in WordPress naar <strong>Plugins → Nieuwe plugin → Plugin uploaden</strong> en kies de zip.</li>
+        <li>Ga in WordPress naar <strong>Plugins › Nieuwe plugin › Plugin uploaden</strong> en kies de zip.</li>
         <li>Klik op <strong>Activeren</strong>.</li>
         <li>Open <strong>Next-Gen Images</strong> in het beheermenu aan de linkerkant.</li>
       </ol>
       <div class="callout">
-        <p><strong>Upgraden van "Auto WebP Optimizer"?</strong>
+        <p><strong>Upgraden van “Auto WebP Optimizer”?</strong>
         Deactiveer de oude versie en activeer daarna Next-Gen Images. Je instellingen, statistieken, bewaarde originelen en redirects blijven behouden. Verwijder de oude versie niet, want dat wist die gegevens.</p>
       </div>
     </section>
 
-    <section id="instellen">
+    <section id="overzicht">
+      <h2>Het scherm in vogelvlucht</h2>
+      <p>Alle instellingen staan op één pagina, in overzichtelijke blokken. Bovenaan zie je de besparing, rechts de voortgang van de bulkconversie, de updates en de serverchecks. De standaardwaarden werken voor de meeste sites goed.</p>
+      <figure class="shot"><img src="img/overzicht.webp" alt="De instellingenpagina van Next-Gen Images met statistieken, formaatkeuze, kwaliteit, gedrag en de blokken Bestaande afbeeldingen, Updates en Serverchecks." loading="lazy"><figcaption>De instellingenpagina. Links de instellingen, rechts de acties en controles.</figcaption></figure>
+      <p>Wijzig je iets, dan zie je onderaan dat er niet-opgeslagen wijzigingen zijn. Met <strong>Standaard herstellen</strong> zet je alle velden terug op de standaardwaarden. Opslaan moet je daarna nog zelf.</p>
+    </section>
+
+    <section id="instellingen">
       <h2>Instellingen</h2>
-      <p>Alle instellingen staan op één pagina, in overzichtelijke blokken. Bovenaan zie je de besparing, rechts de voortgang van de bulkconversie, de updates en de serverchecks. De standaardwaarden werken voor de meeste sites goed. Wijzig je iets, dan zie je onderaan dat er niet-opgeslagen wijzigingen zijn. Met <strong>Standaard herstellen</strong> zet je alle velden terug op de standaardwaarden (opslaan moet je daarna nog zelf).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Instelling</th><th>Standaard</th><th>Wat het doet</th></tr></thead>
-          <tbody>
-            <tr><td>Automatisch converteren</td><td>Aan</td><td>Zet nieuwe JPEG- en PNG-uploads om.</td></tr>
-            <tr><td>Formaat</td><td>WebP</td><td>Kies uit drie tegels. <strong>WebP</strong> is snel en overal ondersteund. <strong>AVIF</strong> is vaak 20 tot 30% kleiner, maar het omzetten kost meer tijd en geheugen en browsers zonder AVIF tonen de afbeelding niet. <strong>AVIF + WebP</strong> levert beide, zie <a href="#avif">hieronder</a>. Is AVIF niet beschikbaar, dan wordt WebP gebruikt.</td></tr>
-            <tr><td>Kwaliteit WebP</td><td>80</td><td>Schuifbalk tussen 1 en 100. Waarden van 75 tot 82 geven meestal de beste verhouding tussen kwaliteit en grootte.</td></tr>
-            <tr><td>Kwaliteit AVIF</td><td>60</td><td>AVIF heeft een lager getal nodig voor dezelfde zichtbare kwaliteit. 50 tot 65 is vergelijkbaar met WebP 80.</td></tr>
-            <tr><td>Maximale afmeting</td><td>2560 px</td><td>Kies 1920, 2560 of 3840 px, of vul een eigen waarde in. Grotere afbeeldingen worden verkleind. Kies <em>Niet verkleinen</em> (0) om de afmeting te laten staan.</td></tr>
-            <tr><td>Origineel bewaren</td><td>Uit</td><td>Bewaart het originele bestand op de server, zodat je later kunt terugdraaien. Kost extra opslagruimte.</td></tr>
-            <tr><td>Redirects</td><td>Aan</td><td>Stuurt oude .jpg- en .png-links door naar de nieuwe afbeelding.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3>Formaat</h3>
+      <p>Kies uit drie tegels in welk formaat afbeeldingen worden opgeslagen. WebP is snel en overal ondersteund en heeft daarom het label Aanbevolen. AVIF is vaak 20 tot 30% kleiner, maar het omzetten kost meer tijd en geheugen en browsers zonder AVIF tonen de afbeelding niet. AVIF + WebP levert beide, zie <a href="#avif">hieronder</a>. Is AVIF niet beschikbaar op je server, dan wordt WebP gebruikt.</p>
+      <figure class="shot"><img src="img/formaat.webp" alt="Drie tegels om het formaat te kiezen: WebP, AVIF en AVIF + WebP. Bij elke tegel staat of het formaat op deze server beschikbaar is." loading="lazy"><figcaption>De formaatkeuze.</figcaption></figure>
+      <h3>Kwaliteit</h3>
+      <p>Met de schuifbalk stel je de kwaliteit in tussen 1 en 100. Lager is een kleiner bestand. Het formaat dat je gebruikt is gemarkeerd, het andere is grijs.</p>
+      <figure class="shot"><img src="img/kwaliteit.webp" alt="Twee schuifbalken voor de kwaliteit van WebP en AVIF, met de aanbevolen waarden eronder." loading="lazy"><figcaption>Kwaliteit voor WebP en AVIF.</figcaption></figure>
+      <ul>
+        <li><strong>WebP:</strong> waarden van 75 tot 82 geven meestal de beste verhouding tussen kwaliteit en grootte.</li>
+        <li><strong>AVIF:</strong> heeft een lager getal nodig voor dezelfde zichtbare kwaliteit. 50 tot 65 is vergelijkbaar met WebP 80.</li>
+      </ul>
+      <h3>Maximale afmeting</h3>
+      <p>Afbeeldingen die groter zijn dan de ingestelde afmeting worden verkleind aan de langste zijde. Kies 1920, 2560 of 3840 pixels, of vul een eigen waarde in. Met <strong>Niet verkleinen</strong> (0) blijft de afmeting staan.</p>
+      <figure class="shot"><img src="img/afmeting.webp" alt="Keuzeknoppen voor de maximale afmeting: 1920, 2560, 3840 pixels of niet verkleinen, plus een veld voor een eigen waarde." loading="lazy"><figcaption>De maximale afmeting.</figcaption></figure>
+      <h3>Responsieve afbeeldingen</h3>
+      <p>Meldt Google PageSpeed dat een afbeelding groter is dan nodig voor de getoonde afmetingen, bijvoorbeeld 1200 × 601 terwijl hij 648 × 340 wordt getoond? Dan kiest de browser een te grote variant. Zet <strong>Juiste afbeeldingsgrootte kiezen</strong> aan. De plugin geeft de browser dan door hoe breed afbeeldingen echt worden getoond, zodat hij een kleinere variant uit de bestaande formaten kiest.</p>
+      <figure class="shot"><img src="img/responsief.webp" alt="Het blok Responsieve afbeeldingen met een schakelaar, de keuze tussen automatisch en eigen breedte, en een schakelaar om de echte breedte te meten." loading="lazy"><figcaption>De instelling Responsieve afbeeldingen.</figcaption></figure>
+      <ul>
+        <li><strong>Automatisch uit je thema</strong> (standaard): gewone afbeeldingen krijgen de breedte van de inhoudskolom van je thema, brede afbeeldingen de brede breedte. Afbeeldingen over de volle breedte blijven ongemoeid. Verander je van thema, dan past dit zich vanzelf aan.</li>
+        <li><strong>Eigen breedte:</strong> geeft je thema geen breedte door, vul dan zelf een waarde in iets boven de getoonde afmeting in PageSpeed (bij 648 pixels bijvoorbeeld 700). Te laag maakt afbeeldingen onscherp.</li>
+        <li><strong>Echte breedte meten in de browser</strong> (optioneel): een klein scriptje meldt hoe breed elke afbeelding bij bezoekers op telefoon, tablet en computer wordt getoond. De hoogste gemeten waarde wordt gebruikt en gaat voor op de instelling hierboven. Er worden geen persoonsgegevens verzameld. Met <em>Gemeten waarden wissen</em> begin je opnieuw.</li>
+        <li>Een ontwikkelaar kan de breedtes ook aanpassen met de filters <code>ngi_theme_widths</code> en <code>ngi_content_width</code>.</li>
+      </ul>
       <div class="callout">
+        <p><strong>Werkt alleen met bestaande formaten</strong>
+        De plugin kiest uit de formaten die WordPress al heeft gemaakt (bijvoorbeeld 300, 768 en 1024 pixels breed). Er worden geen nieuwe bestanden gemaakt. Afbeeldingen die een thema of paginabouwer zonder <code>srcset</code> laadt, worden niet aangepast. Controleer na het aanzetten een paar pagina’s, leeg je cache en test opnieuw in PageSpeed.</p>
+      </div>
+      <h3>Gedrag</h3>
+      <figure class="shot"><img src="img/gedrag.webp" alt="Drie schakelaars: Automatisch converteren, Origineel bewaren en Oude links doorsturen." loading="lazy"><figcaption>Drie schakelaars bepalen wat er automatisch gebeurt.</figcaption></figure>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>Instelling</th><th>Standaard</th><th>Wat het doet</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Automatisch converteren</td><td>Aan</td><td>Zet nieuwe JPEG- en PNG-uploads meteen om, inclusief alle thumbnails.</td></tr>
+          <tr><td>Origineel bewaren</td><td>Uit</td><td>Bewaart het originele bestand op de server, zodat je later kunt terugdraaien. Kost extra opslagruimte.</td></tr>
+          <tr><td>Oude links doorsturen</td><td>Aan</td><td>Stuurt oude <code>.jpg</code>- en <code>.png</code>-links door (301) naar de nieuwe afbeelding. Behoudt je SEO.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout tip">
         <p><strong>Wil je kunnen terugdraaien?</strong>
-        Zet <em>Origineel bewaren</em> dan aan vóórdat je afbeeldingen converteert. Het bewaren geldt alleen voor afbeeldingen die daarna worden omgezet.</p>
+        Zet Origineel bewaren dan aan vóórdat je afbeeldingen converteert. Het bewaren geldt alleen voor afbeeldingen die daarna worden omgezet.</p>
       </div>
     </section>
 
@@ -206,19 +138,19 @@ footer.site .logo { height: 13px; width: auto; }
       <p>Kies je het formaat <strong>AVIF + WebP</strong>, dan blijft WebP het hoofdbestand van elke afbeelding. Daarnaast maakt de plugin per bestand (en per thumbnail) een AVIF met dezelfde naam. Op je site geeft de plugin die samen door met een <code>&lt;picture&gt;</code>-element: browsers die AVIF kunnen tonen laden de AVIF, alle andere browsers laden de WebP.</p>
       <ul>
         <li><strong>Veilig:</strong> omdat WebP het hoofdbestand is, blijven links, de database, redirects en terugdraaien werken zoals altijd. Mist er ergens een AVIF, dan krijgt de bezoeker gewoon de WebP.</li>
-        <li><strong>Nieuwe uploads:</strong> de WebP is meteen klaar. De AVIF-extra's worden kort daarna op de achtergrond gemaakt, zodat uploaden niet vertraagt.</li>
-        <li><strong>Bestaande afbeeldingen:</strong> converteer eerst je JPEG's en PNG's. Staan er al WebP-afbeeldingen in je bibliotheek, dan verschijnt in het blok <strong>Bestaande afbeeldingen</strong> de knop <strong>Maak AVIF-extra's</strong>. Of gebruik <code>wp awo avif</code>.</li>
+        <li><strong>Nieuwe uploads:</strong> de WebP is meteen klaar. De AVIF-extra’s worden kort daarna op de achtergrond gemaakt, zodat uploaden niet vertraagt.</li>
+        <li><strong>Bestaande afbeeldingen:</strong> converteer eerst je JPEG’s en PNG’s. Staan er al WebP-afbeeldingen in je bibliotheek, dan verschijnt in het blok Bestaande afbeeldingen de knop <strong>Maak AVIF-extra’s</strong>. Of gebruik <code>wp awo avif</code>.</li>
         <li><strong>Alleen waar het loont:</strong> is een AVIF niet kleiner dan de WebP, dan wordt hij weggegooid en blijft het bij de WebP.</li>
-        <li><strong>Terug naar alleen WebP:</strong> kies je weer WebP, dan worden de AVIF-bestanden niet meer gebruikt. Met <strong>AVIF-extra's verwijderen</strong> ruim je ze op.</li>
+        <li><strong>Terug naar alleen WebP:</strong> kies je weer WebP, dan worden de AVIF-bestanden niet meer gebruikt. Met <strong>AVIF-extra’s verwijderen</strong> ruim je ze op.</li>
       </ul>
       <div class="callout warn">
         <p><strong>Dit kost extra opslagruimte en rekentijd</strong>
-        Je hebt twee bestanden per afbeelding en het omzetten duurt langer. De AVIF-extra's worden gemaakt van de WebP, niet van het origineel. Op goedkope hosting kan het geheugen tekortschieten bij zeer grote afbeeldingen.</p>
+        Je hebt twee bestanden per afbeelding en het omzetten duurt langer. De AVIF-extra’s worden gemaakt van de WebP, niet van het origineel. Op goedkope hosting kan het geheugen tekortschieten bij zeer grote afbeeldingen.</p>
       </div>
       <h3>Goed om te weten</h3>
       <ul>
-        <li>De plugin zet <code>&lt;img&gt;</code>-tags in de uitvoer van je pagina's in een <code>&lt;picture&gt;</code>. Afbeeldingen die als CSS-achtergrond worden geladen, blijven WebP. Sliders en lazy-load-scripts die het <code>src</code> pas later invullen, worden niet omgezet.</li>
-        <li>Past een thema zijn opmaak aan via een selector als <code>figure &gt; img</code>, controleer dan even je belangrijkste pagina's. Wil je het element helemaal uitzetten, voeg dan toe aan je thema: <code>add_filter( 'ngi_picture_output', '__return_false' );</code></li>
+        <li>De plugin zet <code>&lt;img&gt;</code>-tags in de uitvoer van je pagina’s in een <code>&lt;picture&gt;</code>. Afbeeldingen die als CSS-achtergrond worden geladen, blijven WebP. Sliders en lazy-load-scripts die het <code>src</code> pas later invullen, worden niet omgezet.</li>
+        <li>Past een thema zijn opmaak aan via een selector als <code>figure &gt; img</code>, controleer dan even je belangrijkste pagina’s. Wil je het element helemaal uitzetten, voeg dan toe aan je thema: <code>add_filter( 'ngi_picture_output', '__return_false' );</code></li>
         <li>Gebruik je een cachingplugin of CDN? De omgezette pagina wordt gecached zoals gewoonlijk. Leeg de cache na het omschakelen.</li>
         <li>De besparing in de statistieken gaat over het WebP-hoofdbestand. De extra winst van de AVIF-bestanden wordt niet apart meegeteld.</li>
       </ul>
@@ -239,25 +171,27 @@ footer.site .logo { height: 13px; width: auto; }
       <h2>Bestaande afbeeldingen omzetten</h2>
       <div class="callout warn">
         <p><strong>Maak eerst een back-up</strong>
-        Deze actie past je database en uploads-map aan. Zonder <em>Origineel bewaren</em> kun je het niet terugdraaien.</p>
+        Deze actie past je database en uploads-map aan. Zonder Origineel bewaren kun je het niet terugdraaien.</p>
       </div>
       <ol class="steps">
         <li>Controleer je instellingen en sla ze op. De huidige instellingen worden gebruikt.</li>
-        <li>Klik onder <strong>Bestaande afbeeldingen</strong> op <strong>Converteer bestaande afbeeldingen</strong> en bevestig.</li>
+        <li>Klik rechts onder <strong>Bestaande afbeeldingen</strong> op <strong>Converteer bestaande afbeeldingen</strong> en bevestig.</li>
         <li>Je ziet een voortgangsbalk. Je kunt de pagina sluiten: de conversie gaat door op de achtergrond.</li>
       </ol>
+      <figure class="shot"><img src="img/bestaand-bezig.webp" alt="Het blok Bestaande afbeeldingen tijdens een conversie, met voortgangsbalk, het aantal geconverteerde afbeeldingen, het aantal dat nog moet en een Stop-knop." loading="lazy"><figcaption>Tijdens de conversie: voortgang, aantallen en een Stop-knop.</figcaption></figure>
+      <figure class="shot"><img src="img/bestaand-klaar.webp" alt="Het blok Bestaande afbeeldingen na afloop, met voortgangsbalk op 100 procent en het aantal geconverteerde afbeeldingen." loading="lazy"><figcaption>Na afloop.</figcaption></figure>
       <h3>Wat er allemaal wordt bijgewerkt</h3>
       <ul>
         <li>De afbeelding zelf en alle thumbnails, opnieuw aangemaakt in het nieuwe formaat.</li>
-        <li>Verwijzingen in berichten, pagina's en samenvattingen.</li>
+        <li>Verwijzingen in berichten, pagina’s en samenvattingen.</li>
         <li>Verwijzingen in aangepaste velden en opties, ook in JSON-data van bijvoorbeeld Elementor en in geserialiseerde data.</li>
         <li>Na afloop worden bekende caches geleegd: Elementor, LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache en Autoptimize.</li>
       </ul>
       <h3>Overgeslagen afbeeldingen</h3>
       <p>Afbeeldingen waarvan de omzetting niet kleiner uitvalt, of die niet gelezen kunnen worden, worden overgeslagen. Verander je later de kwaliteit, dan kun je ze met <strong>Overgeslagen opnieuw proberen</strong> nogmaals laten verwerken. Met <strong>Stop</strong> onderbreek je de taak. Je kunt hem later gewoon opnieuw starten.</p>
       <div class="callout">
-        <p><strong>Hoe werkt "op de achtergrond"?</strong>
-        De plugin gebruikt WP-Cron en werkt in porties van ongeveer 20 seconden. Staat WP-Cron uit op jouw site, dan zorgt de geopende instellingenpagina dat de taak doorloopt. Voor grote sites is <a href="#wpcli">WP-CLI</a> de beste keuze.</p>
+        <p><strong>Hoe werkt “op de achtergrond”?</strong>
+        De plugin gebruikt WP-Cron en werkt in porties van ongeveer 20 seconden. Staat WP-Cron uit op jouw site, dan zorgt de geopende instellingenpagina dat de taak doorloopt. Voor grote sites is WP-CLI de beste keuze.</p>
       </div>
       <div class="callout warn">
         <p><strong>AVIF vraagt veel van je server</strong>
@@ -269,23 +203,25 @@ footer.site .logo { height: 13px; width: auto; }
       <h2>Terugdraaien</h2>
       <p>Terugdraaien kan voor afbeeldingen waarvan je het origineel hebt bewaard.</p>
       <ul>
-        <li><strong>Eén afbeelding:</strong> open de mediabibliotheek in lijstweergave. In de kolom <em>Optimalisatie</em> staat bij elke omgezette afbeelding de besparing, en een link <em>Herstel origineel</em>. In de rasterweergave vind je dezelfde informatie in de details van de afbeelding.</li>
+        <li><strong>Eén afbeelding:</strong> open de mediabibliotheek in lijstweergave. In de kolom <em>Optimalisatie</em> staat bij elke omgezette afbeelding de besparing, en een link <strong>Herstel origineel</strong>. In de rasterweergave vind je dezelfde informatie in de details van de afbeelding.</li>
         <li><strong>Alles tegelijk:</strong> klik op de instellingenpagina op <strong>Herstel alle originelen</strong>.</li>
       </ul>
-      <p>Bij herstellen komt het originele bestand terug, worden de thumbnails opnieuw gemaakt, worden de verwijzingen in je content teruggezet en worden de WebP- en AVIF-bestanden (ook de AVIF-extra's) verwijderd. Een hersteld bestand wordt niet automatisch opnieuw omgezet.</p>
+      <figure class="shot"><img src="img/media-optimalisatie.webp" alt="De mediabibliotheek in lijstweergave met de kolom Optimalisatie: per afbeelding de besparing en een link Herstel origineel." loading="lazy"><figcaption>De kolom Optimalisatie in de mediabibliotheek.</figcaption></figure>
+      <p>Bij herstellen komt het originele bestand terug, worden de thumbnails opnieuw gemaakt, worden de verwijzingen in je content teruggezet en worden de WebP- en AVIF-bestanden (ook de AVIF-extra’s) verwijderd. Een hersteld bestand wordt niet automatisch opnieuw omgezet.</p>
     </section>
 
     <section id="redirects">
       <h2>Redirects</h2>
-      <p>Na een bulk-conversie bestaan de oude .jpg- en .png-bestanden niet meer, tenzij je het origineel bewaart. Links van buiten je site naar die bestanden, zoals Google Afbeeldingen, andere websites of mails, zouden dan een foutmelding geven.</p>
+      <p>Na een bulk-conversie bestaan de oude <code>.jpg</code>- en <code>.png</code>-bestanden niet meer, tenzij je het origineel bewaart. Links van buiten je site naar die bestanden, zoals Google Afbeeldingen, andere websites of mails, zouden dan een foutmelding geven.</p>
       <p>Daarom stuurt de plugin zulke verzoeken door met een permanente (301) doorverwijzing naar de nieuwe afbeelding. Dat behoudt ook je SEO. Dit staat standaard aan en kan in de instellingen uit.</p>
       <p>Redirects werken alleen als je server verzoeken voor ontbrekende bestanden doorgeeft aan WordPress. Dat is bij de standaardinstellingen van Apache en nginx het geval.</p>
     </section>
 
     <section id="statistieken">
       <h2>Statistieken en dashboard</h2>
-      <p>Bovenaan de instellingenpagina zie je in drie kaarten hoeveel je hebt bespaard (met een ring in procenten), hoeveel afbeeldingen zijn omgezet naar WebP of AVIF, en het totaal vóór en na. In de mediabibliotheek staat per afbeelding de besparing, bijvoorbeeld <code>-86% (712,9 KB → 98,0 KB, WEBP + AVIF)</code>.</p>
-      <p>De cijfers gaan over het hoofdbestand van elke afbeelding. De thumbnails worden ook kleiner, maar die tellen niet mee.</p>
+      <p>Bovenaan de instellingenpagina zie je in drie kaarten hoeveel je hebt bespaard (met een ring in procenten), hoeveel afbeeldingen WebP of AVIF zijn, en het totaal vóór en na. In de mediabibliotheek staat per afbeelding de besparing.</p>
+      <figure class="shot"><img src="img/statistieken.webp" alt="Drie statistiekkaarten: totaal bespaard met een ring in procenten, het aantal geoptimaliseerde afbeeldingen per formaat, en een balk voor en na." loading="lazy"><figcaption>De drie statistiekkaarten bovenaan.</figcaption></figure>
+      <p>De cijfers gaan over het hoofdbestand van elke afbeelding. De thumbnails worden ook kleiner, maar die tellen niet mee. Afbeeldingen die al WebP of AVIF waren toen ze werden toegevoegd, tellen wel mee in de aantallen, maar niet in de besparing: van die afbeeldingen is het origineel niet bekend. Een korte melding onder de balken laat dan zien om hoeveel afbeeldingen het gaat.</p>
       <h3>Blok op het dashboard</h3>
       <p>Op het WordPress-dashboard (het scherm direct na het inloggen) staat een blok <strong>Next-Gen Images</strong>, zichtbaar voor beheerders. Je ziet daar in één oogopslag:</p>
       <ul>
@@ -295,16 +231,18 @@ footer.site .logo { height: 13px; width: auto; }
         <li>een melding bij overgeslagen afbeeldingen of problemen met de server;</li>
         <li>een knop om de conversie te starten of te pauzeren, en een link naar de instellingen.</li>
       </ul>
-      <p>Zoals elk dashboardblok kun je het verslepen, inklappen of verbergen via <em>Scherminstellingen</em> bovenaan het dashboard.</p>
+      <figure class="shot"><img src="img/dashboard.webp" alt="Het blok Next-Gen Images op het WordPress-dashboard met besparing, aantallen en een knop om de conversie te starten." loading="lazy"><figcaption>Het blok op het WordPress-dashboard.</figcaption></figure>
+      <p>Zoals elk dashboardblok kun je het verslepen, inklappen of verbergen via Scherminstellingen bovenaan het dashboard.</p>
       <h3>Serverchecks</h3>
-      <p>Op de instellingenpagina staat rechts een lijst met controles: WebP- en AVIF-ondersteuning, PHP- en WordPress-versie, WP-Cron en de geheugenlimiet. Bovenin de paginakop toont een label <em>Alles werkt</em>, <em>Let op</em> of <em>Niet beschikbaar</em>.</p>
+      <p>Op de instellingenpagina staat rechts een lijst met controles: WebP- en AVIF-ondersteuning, PHP- en WordPress-versie, WP-Cron en de geheugenlimiet. Bovenin de paginakop toont een label <strong>Alles werkt</strong>, <strong>Let op</strong> of <strong>Niet beschikbaar</strong>.</p>
+      <figure class="shot"><img src="img/serverchecks.webp" alt="Het blok Serverchecks met groene vinkjes bij WebP-ondersteuning, AVIF-ondersteuning, PHP- en WordPress-versie, WP-Cron en geheugenlimiet." loading="lazy"><figcaption>De serverchecks.</figcaption></figure>
     </section>
 
-    <section id="wpcli">
+    <section id="wp-cli">
       <h2>WP-CLI</h2>
-      <p>Heb je veel afbeeldingen, of toegang tot de command line? Dan zijn deze commando's de snelste en betrouwbaarste manier:</p>
-<pre><code>wp awo convert [--limit=&lt;aantal&gt;]   # bestaande afbeeldingen omzetten
-wp awo avif [--limit=&lt;aantal&gt;]      # AVIF-extra's maken naast bestaande WebP's
+      <p>Heb je veel afbeeldingen, of toegang tot de command line? Dan zijn deze commando’s de snelste en betrouwbaarste manier:</p>
+      <pre><code>wp awo convert [--limit=&lt;aantal&gt;]   # bestaande afbeeldingen omzetten
+wp awo avif [--limit=&lt;aantal&gt;]      # AVIF-extra’s maken naast bestaande WebP’s
 wp awo restore [--limit=&lt;aantal&gt;]   # bewaarde originelen terugzetten
 wp awo stats                        # besparing tot nu toe</code></pre>
       <p>Met <code>--limit</code> verwerk je een beperkt aantal per keer, handig om eerst te testen.</p>
@@ -312,16 +250,17 @@ wp awo stats                        # besparing tot nu toe</code></pre>
 
     <section id="updates">
       <h2>Updates</h2>
-      <p>Next-Gen Images werkt zichzelf bij via GitHub. Nieuwe versies verschijnen onder <strong>Dashboard → Updates</strong> en in de pluginlijst, net als bij plugins uit de officiële plugin-directory. Je kunt met één klik updaten, of in de pluginlijst automatische updates inschakelen.</p>
+      <p>Next-Gen Images werkt zichzelf bij via GitHub. Nieuwe versies verschijnen onder <strong>Dashboard › Updates</strong> en in de pluginlijst, net als bij plugins uit de officiële plugin-directory. Je kunt met één klik updaten, of in de pluginlijst automatische updates inschakelen.</p>
+      <figure class="shot"><img src="img/updates.webp" alt="Het blok Updates met de huidige versie, de status Up-to-date en de knop Controleer op updates." loading="lazy"><figcaption>Het blok Updates op de instellingenpagina.</figcaption></figure>
       <ul>
         <li>WordPress controleert zelf regelmatig op een nieuwe versie. De plugin vraagt GitHub hooguit eens per zes uur.</li>
-        <li>Wil je direct controleren? Klik op <strong>Controleer op updates</strong> in de pluginlijst of onderaan de instellingenpagina.</li>
+        <li>Wil je direct controleren? Klik op <strong>Controleer op updates</strong> in de pluginlijst of op de instellingenpagina.</li>
         <li>Er wordt alleen contact gemaakt met de publieke GitHub-API. Er worden geen gegevens over je site verstuurd.</li>
-        <li>Bij elke update zie je onder <em>Details bekijken</em> wat er is veranderd. Dezelfde tekst staat in de <a href="changelog/">changelog</a>.</li>
+        <li>Bij elke update zie je onder <strong>Details bekijken</strong> wat er is veranderd.</li>
       </ul>
     </section>
 
-    <section id="problemen">
+    <section id="faq">
       <h2>Veelgestelde vragen</h2>
       <details>
         <summary>Er staat dat mijn server geen WebP of AVIF ondersteunt.</summary>
@@ -345,27 +284,35 @@ wp awo stats                        # besparing tot nu toe</code></pre>
       </details>
       <details>
         <summary>Werkt het met Elementor en andere paginabouwers?</summary>
-        <p>Ja. Verwijzingen in de opgeslagen data van paginabouwers worden meegenomen, ook in JSON. Verwijzingen die in een PHP-object zijn opgeslagen worden bewust met rust gelaten om data niet te beschadigen. Controleer na een bulk-conversie dus even je belangrijkste pagina's, zoals de header, het logo en sliders.</p>
+        <p>Ja. Verwijzingen in de opgeslagen data van paginabouwers worden meegenomen, ook in JSON. Verwijzingen die in een PHP-object zijn opgeslagen worden bewust met rust gelaten om data niet te beschadigen. Controleer na een bulk-conversie dus even je belangrijkste pagina’s, zoals de header, het logo en sliders.</p>
       </details>
       <details>
         <summary>Ondersteunen alle browsers WebP en AVIF?</summary>
-        <p>WebP wordt door alle gangbare browsers ondersteund. AVIF ook door de huidige versies van de grote browsers, maar niet door heel oude. Kies je alleen AVIF, dan zien bezoekers met zo'n oude browser de afbeelding niet. Met <a href="#avif">AVIF + WebP</a> krijgen zij gewoon de WebP.</p>
+        <p>WebP wordt door alle gangbare browsers ondersteund. AVIF ook door de huidige versies van de grote browsers, maar niet door heel oude. Kies je alleen AVIF, dan zien bezoekers met zo’n oude browser de afbeelding niet. Met AVIF + WebP krijgen zij gewoon de WebP.</p>
       </details>
       <details>
-        <summary>Ik koos AVIF + WebP, maar zie geen &lt;picture&gt; op mijn site.</summary>
-        <p>Controleer of er AVIF-bestanden bestaan: zie het getal <em>met AVIF-extra</em> op de instellingenpagina, en start zo nodig <strong>Maak AVIF-extra's</strong>. Alleen afbeeldingen waarvoor alle gebruikte bestanden een AVIF hebben worden omgezet. Staat er een cachingplugin op, leeg dan de cache. Is <code>ngi_picture_output</code> uitgezet in je thema, dan blijft de uitvoer ook ongewijzigd.</p>
+        <summary>Ik koos AVIF + WebP, maar zie geen <code>&lt;picture&gt;</code> op mijn site.</summary>
+        <p>Controleer of er AVIF-bestanden bestaan: zie het getal bij “met AVIF-extra” op de instellingenpagina, en start zo nodig <strong>Maak AVIF-extra’s</strong>. Alleen afbeeldingen waarvoor alle gebruikte bestanden een AVIF hebben worden omgezet. Staat er een cachingplugin op, leeg dan de cache. Is <code>ngi_picture_output</code> uitgezet in je thema, dan blijft de uitvoer ook ongewijzigd.</p>
+      </details>
+      <details>
+        <summary>PageSpeed meldt dat een afbeelding groter is dan nodig.</summary>
+        <p>Zet in de instellingen <strong>Juiste afbeeldingsgrootte kiezen</strong> aan. Wil je het nauwkeuriger, zet dan ook <strong>Echte breedte meten in de browser</strong> aan. Leeg daarna je cache en test opnieuw. Zie <a href="#instellingen">Instellingen</a> voor details.</p>
+      </details>
+      <details>
+        <summary>Waarom staat er 0,0 B bespaard terwijl er afbeeldingen zijn?</summary>
+        <p>De besparing wordt alleen berekend voor afbeeldingen die de plugin zelf van JPEG of PNG heeft omgezet. Waren je afbeeldingen al WebP of AVIF toen je ze toevoegde, dan is het origineel niet bekend. Ze tellen mee in de aantallen, maar niet in de besparing.</p>
       </details>
     </section>
 
     <section id="verwijderen">
       <h2>Verwijderen</h2>
-      <p>Deactiveren laat alles staan. Verwijder je de plugin helemaal, dan worden instellingen, statistieken, de koppeling met bewaarde originelen en de redirects gewist. Bewaarde originele bestanden en AVIF-extra's blijven in je uploads-map staan, maar kunnen daarna niet meer automatisch worden hersteld of opgeruimd. Haal dus eerst zo nodig je originelen terug en gebruik <strong>AVIF-extra's verwijderen</strong> als je die niet wilt houden.</p>
+      <p>Deactiveren laat alles staan. Verwijder je de plugin helemaal, dan worden instellingen, statistieken, de koppeling met bewaarde originelen en de redirects gewist. Bewaarde originele bestanden en AVIF-extra’s blijven in je uploads-map staan, maar kunnen daarna niet meer automatisch worden hersteld of opgeruimd. Haal dus eerst zo nodig je originelen terug en gebruik <strong>AVIF-extra’s verwijderen</strong> als je die niet wilt houden.</p>
     </section>
 
     <footer class="site">
       <span>Gemaakt door</span>
       <a href="https://www.stryv.nl" aria-label="STRYV"><img class="logo" src="../assets/stryv-logo.svg" alt="STRYV"></a>
-      <span>&middot; <a href="https://www.stryv.nl">www.stryv.nl</a> &middot; GPL-2.0-or-later</span>
+      <span>&middot; <a href="https://www.stryv.nl">www.stryv.nl</a></span>
     </footer>
   </main>
 </div>
