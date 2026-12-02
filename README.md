@@ -20,6 +20,10 @@ Een plugin-update met wijzigingen verwerk je dus zo: pas `<plugin>/index.html` a
 
 ### Eenmalig instellen
 
+Geeft de Action 'Inloggen mislukt' terwijl gebruikersnaam en wachtwoord kloppen, dan geeft de host de `Authorization`-header niet door. Zet dan bovenaan het `.htaccess`-bestand van stryv.nl, vóór `# BEGIN WordPress`:
+`RewriteEngine On` en `RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`.
+
+
 1. Maak op stryv.nl een gebruiker met de rol Redacteur of Beheerder voor de sync (Gebruikers › Nieuwe gebruiker) en maak onder *Gebruikers › Profiel › Applicatiewachtwoorden* een wachtwoord aan.
 2. Zet in deze repo onder *Settings › Secrets and variables › Actions* drie secrets: `WP_URL` (`https://www.stryv.nl`), `WP_USER` (de gebruikersnaam) en `WP_APP_PASSWORD` (het applicatiewachtwoord).
 3. De pluginpagina (`rankpilot-pro`, `next-gen-images`) moet op de site bestaan; de thema-versie maakt die zelf aan. De subpagina's `handleiding` en `changelog` maakt de Action zelf aan of vervangt ze.

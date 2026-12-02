@@ -56,6 +56,20 @@ class WP:
     def post(self, path, **kw):
         return self._check(self.s.post(self.base + path, timeout=120, **kw))
 
+    def preflight(self):
+        r = self.s.get(self.base + '/users/me', params={'context': 'edit'}, timeout=60)
+        if r.status_code == 200:
+            u = r.json()
+            caps = u.get('capabilities', {})
+            print(f"Ingelogd als {u.get('slug')} (rollen: {', '.join(u.get('roles', []))})")
+            if not caps.get('unfiltered_html') or not caps.get('edit_pages'):
+                sys.exit('Deze gebruiker mag geen pagina\'s met blokken bewerken (nodig: rol Redacteur of Beheerder).')
+            return
+        hint = ('De site herkent de inloggegevens niet. Controleer WP_USER (gebruikersnaam, niet e-mailadres of weergavenaam) '
+                'en WP_APP_PASSWORD (het applicatiewachtwoord, met of zonder spaties). Blijft het fout, dan geeft de host de '
+                'Authorization-header niet door aan WordPress (zie README) of zijn applicatiewachtwoorden uitgeschakeld.')
+        sys.exit(f'Inloggen mislukt ({r.status_code}): {r.text[:200]}\n{hint}')
+
     def find_page(self, slug, parent):
         res = self.get('/pages', slug=slug, parent=parent, status='any', context='edit', per_page=5)
         return res[0] if res else None
@@ -127,7 +141,8 @@ def main():
         missing = [k for k, v in env.items() if not v]
         if missing:
             sys.exit(f'ontbrekende instelling(en): {", ".join(missing)}. Zet ze als GitHub-secret (zie README).')
-        wp = WP(env['WP_URL'], env['WP_USER'], env['WP_APP_PASSWORD'])
+        wp = WP(env['WP_URL'].strip(), env['WP_USER'].strip(), env['WP_APP_PASSWORD'].strip())
+        wp.preflight()
 
     report = {'changed': 0, 'images': set()}
     cache = {}
