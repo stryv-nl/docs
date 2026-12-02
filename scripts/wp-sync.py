@@ -19,6 +19,7 @@ Omgevingsvariabelen (niet bij --dry-run):
 De pagina's op de site worden volledig vervangen door wat hier staat: pas een
 handleiding dus aan in deze repo, niet in de WordPress-editor.
 """
+import time
 import argparse
 import base64
 import hashlib
@@ -37,6 +38,9 @@ import wp_blocks  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+PAUSE = float(os.environ.get('WP_PAUSE', '1.5'))
+
+
 class WP:
     def __init__(self, base, user, password):
         self.base = base.rstrip('/') + '/wp-json/wp/v2'
@@ -50,14 +54,30 @@ class WP:
             raise RuntimeError(f'{r.request.method} {r.url} gaf {r.status_code}: {r.text[:300]}')
         return r.json()
 
+    def _send(self, method, url, **kw):
+        # De host begrenst het aantal verzoeken: rustig aan doen en bij 429 wachten en opnieuw proberen.
+        for attempt in range(8):
+            time.sleep(PAUSE)
+            r = self.s.request(method, url, **kw)
+            if r.status_code != 429:
+                return r
+            try:
+                wait = int(r.headers.get('Retry-After', ''))
+            except ValueError:
+                wait = 0
+            wait = min(max(wait, 10 * (attempt + 1)), 90)
+            print(f'  Te veel verzoeken (429), wacht {wait} s en probeer opnieuw ({attempt + 1}/8)', flush=True)
+            time.sleep(wait)
+        return r
+
     def get(self, path, **params):
-        return self._check(self.s.get(self.base + path, params=params, timeout=60))
+        return self._check(self._send('GET', self.base + path, params=params, timeout=60))
 
     def post(self, path, **kw):
-        return self._check(self.s.post(self.base + path, timeout=120, **kw))
+        return self._check(self._send('POST', self.base + path, timeout=120, **kw))
 
     def preflight(self):
-        r = self.s.get(self.base + '/users/me', params={'context': 'edit'}, timeout=60)
+        r = self._send('GET', self.base + '/users/me', params={'context': 'edit'}, timeout=60)
         if r.status_code == 200:
             u = r.json()
             caps = u.get('capabilities', {})
