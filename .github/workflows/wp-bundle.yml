@@ -1,0 +1,45 @@
+name: Handleidingen-pakket voor stryv.nl
+
+# Zet de handleidingen en changelogs om naar WordPress-blokken in de map wp/.
+# GitHub Pages publiceert die map; stryv.nl haalt hem zelf op.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*/index.html'
+      - '*/changelog/index.html'
+      - '*/img/**'
+      - 'scripts/wp-bundle.py'
+      - 'scripts/wp_blocks.py'
+      - 'scripts/wp-sync.json'
+      - '.github/workflows/wp-bundle.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: wp-bundle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4
+      - run: python3 scripts/wp-bundle.py
+      - name: Pakket vastleggen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A wp
+          if git diff --cached --quiet; then
+            echo "Pakket ongewijzigd"
+          else
+            git commit -m "Handleidingen-pakket bijgewerkt"
+            git push
+          fi

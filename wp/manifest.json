@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "plugins": {
+    "rankpilot-pro": {
+      "title": "RankPilot Pro",
+      "parent": "rankpilot-pro",
+      "pages": {
+        "handleiding": {
+          "title": "Handleiding RankPilot Pro",
+          "file": "rankpilot-pro/handleiding.html",
+          "hash": "fd5046212363c00af41e5d08db65e54efa24237e"
+        },
+        "changelog": {
+          "title": "Changelog RankPilot Pro",
+          "file": "rankpilot-pro/changelog.html",
+          "hash": "900cb8e101babc8d5a44ea421f94aa0dba87fb9b"
+        }
+      },
+      "images": [
+        "rankpilot-pro-dashboard-e2d6d6cc.webp",
+        "rankpilot-pro-ai-resultaat-7f1c7deb.webp",
+        "rankpilot-pro-feitenregister-79758c27.webp",
+        "rankpilot-pro-feitenregister-bewerken-8efc474c.webp",
+        "rankpilot-pro-wp-dashboard-1d475042.webp",
+        "rankpilot-pro-lijst-f77e88a7.webp",
+        "rankpilot-pro-metabox-seo-0bf97672.webp",
+        "rankpilot-pro-serp-computer-99283397.webp",
+        "rankpilot-pro-serp-mobiel-5d05ca55.webp",
+        "rankpilot-pro-metabox-read-4914e658.webp",
+        "rankpilot-pro-metabox-ai-ec33037d.webp",
+        "rankpilot-pro-metabox-social-933b6dac.webp",
+        "rankpilot-pro-metabox-schema-b662cc11.webp",
+        "rankpilot-pro-metabox-adv-512e3f27.webp",
+        "rankpilot-pro-settings-algemeen-79408328.webp",
+        "rankpilot-pro-settings-org-c20a9dea.webp",
+        "rankpilot-pro-settings-titels-f32f9da3.webp",
+        "rankpilot-pro-settings-sitemap-866ca004.webp",
+        "rankpilot-pro-settings-ai-aa79cedc.webp",
+        "rankpilot-pro-redirects-e117f23d.webp",
+        "rankpilot-pro-redirects-404-130e1cde.webp",
+        "rankpilot-pro-insights-f9bd67d9.webp",
+        "rankpilot-pro-tools-fbecfed3.webp"
+      ]
+    },
+    "next-gen-images": {
+      "title": "Next-Gen Images",
+      "parent": "next-gen-images",
+      "pages": {
+        "handleiding": {
+          "title": "Handleiding Next-Gen Images",
+          "file": "next-gen-images/handleiding.html",
+          "hash": "51c17e4791ba2cbe9061793cb495b6f92dd3246c"
+        },
+        "changelog": {
+          "title": "Changelog Next-Gen Images",
+          "file": "next-gen-images/changelog.html",
+          "hash": "898d01176d31eb021591630ed919e2c6cb74fcc2"
+        }
+      },
+      "images": [
+        "next-gen-images-overzicht-24807f08.webp",
+        "next-gen-images-formaat-07acde41.webp",
+        "next-gen-images-kwaliteit-acdc5282.webp",
+        "next-gen-images-afmeting-ed460960.webp",
+        "next-gen-images-responsief-a30616d1.webp",
+        "next-gen-images-gedrag-4c07dc35.webp",
+        "next-gen-images-bestaand-bezig-741b8b57.webp",
+        "next-gen-images-bestaand-klaar-72f477bb.webp",
+        "next-gen-images-media-optimalisatie-b00fddee.webp",
+        "next-gen-images-statistieken-0d6b1e1f.webp",
+        "next-gen-images-dashboard-016e3ac6.webp",
+        "next-gen-images-serverchecks-77e64307.webp",
+        "next-gen-images-updates-d9c40d10.webp"
+      ]
+    }
+  }
+}

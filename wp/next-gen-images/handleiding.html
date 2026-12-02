@@ -1,0 +1,711 @@
+<!-- wp:group {"tagName":"section","className":"stryv-wrap stryv-section-first"} -->
+<section class="wp-block-group stryv-wrap stryv-section-first"><!-- wp:group {"className":"stryv-hero stryv-hero--small"} -->
+<div class="wp-block-group stryv-hero stryv-hero--small"><!-- wp:paragraph {"className":"stryv-chip stryv-chip--lime"} -->
+<p class="stryv-chip stryv-chip--lime">Handleiding</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"stryv-hero__title"} -->
+<h1 class="wp-block-heading stryv-hero__title">Next-Gen Images</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"stryv-lead"} -->
+<p class="stryv-lead">Zet afbeeldingen om naar WebP of AVIF, zodat je WordPress-site sneller laadt, zonder dat je ze één voor één hoeft aan te passen.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"stryv-wrap stryv-section"} -->
+<section class="wp-block-group stryv-wrap stryv-section"><!-- wp:group {"className":"stryv-doc"} -->
+<div class="wp-block-group stryv-doc"><!-- wp:group {"tagName":"nav","className":"stryv-doc__toc"} -->
+<nav class="wp-block-group stryv-doc__toc"><!-- wp:paragraph {"className":"stryv-doc__toc-title"} -->
+<p class="stryv-doc__toc-title">Op deze pagina</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"stryv-plainlist stryv-plainlist--links"} -->
+<ul class="wp-block-list stryv-plainlist stryv-plainlist--links"><!-- wp:list-item -->
+<li><a href="#wat-het-doet">Wat het doet</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#installeren">Installeren</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#overzicht">Het scherm in vogelvlucht</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#instellingen">Instellingen</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#avif">AVIF met WebP-terugval</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#uploads">Nieuwe uploads</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#bestaand">Bestaande afbeeldingen</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#terugdraaien">Terugdraaien</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#redirects">Redirects</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#statistieken">Statistieken en dashboard</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#wp-cli">WP-CLI</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#updates">Updates</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#faq">Veelgestelde vragen</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#verwijderen">Verwijderen</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="/next-gen-images/changelog/">Changelog</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></nav>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"stryv-doc__body"} -->
+<div class="wp-block-group stryv-doc__body"><!-- wp:group {"tagName":"section","anchor":"wat-het-doet","className":"stryv-doc__sec"} -->
+<section id="wat-het-doet" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Wat het doet</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Foto’s en afbeeldingen zijn meestal het zwaarste onderdeel van een pagina. WebP en AVIF zijn nieuwere formaten die bij dezelfde kwaliteit veel kleiner zijn dan JPEG en PNG. Next-Gen Images zet je afbeeldingen daar automatisch naartoe om.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Nieuwe uploads</strong> worden meteen omgezet, inclusief alle thumbnails die WordPress aanmaakt.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Bestaande afbeeldingen</strong> zet je in één keer om, op de achtergrond. Alle verwijzingen in je pagina’s worden vanzelf bijgewerkt.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Te grote afbeeldingen worden verkleind (standaard maximaal 2560 pixels) en foto’s blijven goed gedraaid.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Oude links naar de <code>.jpg</code> of <code>.png</code> blijven werken dankzij automatische doorverwijzingen.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Terugdraaien</strong> kan als je het origineel hebt bewaard.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>AVIF met WebP-terugval</strong> levert de kleinste bestanden aan browsers die dat aankunnen en WebP aan de rest.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Statistieken</strong> laten zien hoeveel ruimte je bespaart, op de instellingenpagina en in een blok op het WordPress-dashboard.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:group {"className":"stryv-callout"} -->
+<div class="wp-block-group stryv-callout"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Wat er niet gebeurt</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Animated GIF’s, SVG’s en afbeeldingen die al WebP of AVIF zijn blijven ongemoeid. Alleen JPEG en PNG worden omgezet.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"installeren","className":"stryv-doc__sec"} -->
+<section id="installeren" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Installeren</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Vereisten</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>WordPress 5.8 of nieuwer. Voor AVIF is WordPress 6.5 of nieuwer nodig.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>PHP 7.4 of nieuwer.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Een server met Imagick of GD die WebP kan maken. Voor AVIF moet de server ook AVIF ondersteunen. De plugin meldt het zelf als iets ontbreekt.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Stappen</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Next-Gen Images is er voor klanten van STRYV. Wij installeren de plugin voor je. Heb je het zipbestand (<code>next-gen-images.zip</code>) van ons gekregen en wil je hem zelf installeren? Dan werkt het zo:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Ga in WordPress naar <strong>Plugins › Nieuwe plugin › Plugin uploaden</strong> en kies de zip.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Klik op <strong>Activeren</strong>.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Open <strong>Next-Gen Images</strong> in het beheermenu aan de linkerkant.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:group {"className":"stryv-callout"} -->
+<div class="wp-block-group stryv-callout"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Upgraden van “Auto WebP Optimizer”?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Deactiveer de oude versie en activeer daarna Next-Gen Images. Je instellingen, statistieken, bewaarde originelen en redirects blijven behouden. Verwijder de oude versie niet, want dat wist die gegevens.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"overzicht","className":"stryv-doc__sec"} -->
+<section id="overzicht" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Het scherm in vogelvlucht</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Alle instellingen staan op één pagina, in overzichtelijke blokken. Bovenaan zie je de besparing, rechts de voortgang van de bulkconversie, de updates en de serverchecks. De standaardwaarden werken voor de meeste sites goed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-overzicht-24807f08.webp" alt="De instellingenpagina van Next-Gen Images met statistieken, formaatkeuze, kwaliteit, gedrag en de blokken Bestaande afbeeldingen, Updates en Serverchecks."/><figcaption class="wp-element-caption">De instellingenpagina. Links de instellingen, rechts de acties en controles.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Wijzig je iets, dan zie je onderaan dat er niet-opgeslagen wijzigingen zijn. Met <strong>Standaard herstellen</strong> zet je alle velden terug op de standaardwaarden. Opslaan moet je daarna nog zelf.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"instellingen","className":"stryv-doc__sec"} -->
+<section id="instellingen" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Instellingen</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Formaat</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Kies uit drie tegels in welk formaat afbeeldingen worden opgeslagen. WebP is snel en overal ondersteund en heeft daarom het label Aanbevolen. AVIF is vaak 20 tot 30% kleiner, maar het omzetten kost meer tijd en geheugen en browsers zonder AVIF tonen de afbeelding niet. AVIF + WebP levert beide, zie <a href="#avif">hieronder</a>. Is AVIF niet beschikbaar op je server, dan wordt WebP gebruikt.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-formaat-07acde41.webp" alt="Drie tegels om het formaat te kiezen: WebP, AVIF en AVIF + WebP. Bij elke tegel staat of het formaat op deze server beschikbaar is."/><figcaption class="wp-element-caption">De formaatkeuze.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Kwaliteit</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Met de schuifbalk stel je de kwaliteit in tussen 1 en 100. Lager is een kleiner bestand. Het formaat dat je gebruikt is gemarkeerd, het andere is grijs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-kwaliteit-acdc5282.webp" alt="Twee schuifbalken voor de kwaliteit van WebP en AVIF, met de aanbevolen waarden eronder."/><figcaption class="wp-element-caption">Kwaliteit voor WebP en AVIF.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>WebP:</strong> waarden van 75 tot 82 geven meestal de beste verhouding tussen kwaliteit en grootte.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>AVIF:</strong> heeft een lager getal nodig voor dezelfde zichtbare kwaliteit. 50 tot 65 is vergelijkbaar met WebP 80.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Maximale afmeting</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Afbeeldingen die groter zijn dan de ingestelde afmeting worden verkleind aan de langste zijde. Kies 1920, 2560 of 3840 pixels, of vul een eigen waarde in. Met <strong>Niet verkleinen</strong> (0) blijft de afmeting staan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-afmeting-ed460960.webp" alt="Keuzeknoppen voor de maximale afmeting: 1920, 2560, 3840 pixels of niet verkleinen, plus een veld voor een eigen waarde."/><figcaption class="wp-element-caption">De maximale afmeting.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Responsieve afbeeldingen</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Meldt Google PageSpeed dat een afbeelding groter is dan nodig voor de getoonde afmetingen, bijvoorbeeld 1200 × 601 terwijl hij 648 × 340 wordt getoond? Dan kiest de browser een te grote variant. Zet <strong>Juiste afbeeldingsgrootte kiezen</strong> aan. De plugin geeft de browser dan door hoe breed afbeeldingen echt worden getoond, zodat hij een kleinere variant uit de bestaande formaten kiest.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-responsief-a30616d1.webp" alt="Het blok Responsieve afbeeldingen met een schakelaar, de keuze tussen automatisch en eigen breedte, en een schakelaar om de echte breedte te meten."/><figcaption class="wp-element-caption">De instelling Responsieve afbeeldingen.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Automatisch uit je thema</strong> (standaard): gewone afbeeldingen krijgen de breedte van de inhoudskolom van je thema, brede afbeeldingen de brede breedte. Afbeeldingen over de volle breedte blijven ongemoeid. Verander je van thema, dan past dit zich vanzelf aan.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Eigen breedte:</strong> geeft je thema geen breedte door, vul dan zelf een waarde in iets boven de getoonde afmeting in PageSpeed (bij 648 pixels bijvoorbeeld 700). Te laag maakt afbeeldingen onscherp.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Echte breedte meten in de browser</strong> (optioneel): een klein scriptje meldt hoe breed elke afbeelding bij bezoekers op telefoon, tablet en computer wordt getoond. De hoogste gemeten waarde wordt gebruikt en gaat voor op de instelling hierboven. Er worden geen persoonsgegevens verzameld. Met <em>Gemeten waarden wissen</em> begin je opnieuw.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Een ontwikkelaar kan de breedtes ook aanpassen met de filters <code>ngi_theme_widths</code> en <code>ngi_content_width</code>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:group {"className":"stryv-callout"} -->
+<div class="wp-block-group stryv-callout"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Werkt alleen met bestaande formaten</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>De plugin kiest uit de formaten die WordPress al heeft gemaakt (bijvoorbeeld 300, 768 en 1024 pixels breed). Er worden geen nieuwe bestanden gemaakt. Afbeeldingen die een thema of paginabouwer zonder <code>srcset</code> laadt, worden niet aangepast. Controleer na het aanzetten een paar pagina’s, leeg je cache en test opnieuw in PageSpeed.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Gedrag</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-gedrag-4c07dc35.webp" alt="Drie schakelaars: Automatisch converteren, Origineel bewaren en Oude links doorsturen."/><figcaption class="wp-element-caption">Drie schakelaars bepalen wat er automatisch gebeurt.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:table {"className":"stryv-doc-table"} -->
+<figure class="wp-block-table stryv-doc-table"><table><thead><tr><th>Instelling</th><th>Standaard</th><th>Wat het doet</th></tr></thead><tbody><tr><td>Automatisch converteren</td><td>Aan</td><td>Zet nieuwe JPEG- en PNG-uploads meteen om, inclusief alle thumbnails.</td></tr><tr><td>Origineel bewaren</td><td>Uit</td><td>Bewaart het originele bestand op de server, zodat je later kunt terugdraaien. Kost extra opslagruimte.</td></tr><tr><td>Oude links doorsturen</td><td>Aan</td><td>Stuurt oude <code>.jpg</code>- en <code>.png</code>-links door (301) naar de nieuwe afbeelding. Behoudt je SEO.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:group {"className":"stryv-callout stryv-callout--tip"} -->
+<div class="wp-block-group stryv-callout stryv-callout--tip"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Wil je kunnen terugdraaien?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Zet Origineel bewaren dan aan vóórdat je afbeeldingen converteert. Het bewaren geldt alleen voor afbeeldingen die daarna worden omgezet.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"avif","className":"stryv-doc__sec"} -->
+<section id="avif" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">AVIF met WebP-terugval</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Kies je het formaat <strong>AVIF + WebP</strong>, dan blijft WebP het hoofdbestand van elke afbeelding. Daarnaast maakt de plugin per bestand (en per thumbnail) een AVIF met dezelfde naam. Op je site geeft de plugin die samen door met een <code>&lt;picture&gt;</code>-element: browsers die AVIF kunnen tonen laden de AVIF, alle andere browsers laden de WebP.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Veilig:</strong> omdat WebP het hoofdbestand is, blijven links, de database, redirects en terugdraaien werken zoals altijd. Mist er ergens een AVIF, dan krijgt de bezoeker gewoon de WebP.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Nieuwe uploads:</strong> de WebP is meteen klaar. De AVIF-extra’s worden kort daarna op de achtergrond gemaakt, zodat uploaden niet vertraagt.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Bestaande afbeeldingen:</strong> converteer eerst je JPEG’s en PNG’s. Staan er al WebP-afbeeldingen in je bibliotheek, dan verschijnt in het blok Bestaande afbeeldingen de knop <strong>Maak AVIF-extra’s</strong>. Of gebruik <code>wp awo avif</code>.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Alleen waar het loont:</strong> is een AVIF niet kleiner dan de WebP, dan wordt hij weggegooid en blijft het bij de WebP.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Terug naar alleen WebP:</strong> kies je weer WebP, dan worden de AVIF-bestanden niet meer gebruikt. Met <strong>AVIF-extra’s verwijderen</strong> ruim je ze op.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:group {"className":"stryv-callout stryv-callout--warn"} -->
+<div class="wp-block-group stryv-callout stryv-callout--warn"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Dit kost extra opslagruimte en rekentijd</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Je hebt twee bestanden per afbeelding en het omzetten duurt langer. De AVIF-extra’s worden gemaakt van de WebP, niet van het origineel. Op goedkope hosting kan het geheugen tekortschieten bij zeer grote afbeeldingen.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Goed om te weten</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>De plugin zet <code>&lt;img&gt;</code>-tags in de uitvoer van je pagina’s in een <code>&lt;picture&gt;</code>. Afbeeldingen die als CSS-achtergrond worden geladen, blijven WebP. Sliders en lazy-load-scripts die het <code>src</code> pas later invullen, worden niet omgezet.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Past een thema zijn opmaak aan via een selector als <code>figure &gt; img</code>, controleer dan even je belangrijkste pagina’s. Wil je het element helemaal uitzetten, voeg dan toe aan je thema: <code>add_filter( 'ngi_picture_output', '__return_false' );</code></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Gebruik je een cachingplugin of CDN? De omgezette pagina wordt gecached zoals gewoonlijk. Leeg de cache na het omschakelen.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>De besparing in de statistieken gaat over het WebP-hoofdbestand. De extra winst van de AVIF-bestanden wordt niet apart meegeteld.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"uploads","className":"stryv-doc__sec"} -->
+<section id="uploads" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Nieuwe uploads</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Zodra je een JPEG of PNG uploadt, gebeurt dit vanzelf:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>De afbeelding wordt, indien nodig, verkleind tot de ingestelde maximale afmeting.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Hij wordt omgezet naar WebP of AVIF met de ingestelde kwaliteit.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>WordPress maakt alle thumbnails aan, ook in dat formaat.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Is het nieuwe bestand niet kleiner dan het origineel, en is de afbeelding niet verkleind, dan blijft het origineel staan. Je krijgt dus nooit een grotere afbeelding.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"bestaand","className":"stryv-doc__sec"} -->
+<section id="bestaand" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Bestaande afbeeldingen omzetten</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"stryv-callout stryv-callout--warn"} -->
+<div class="wp-block-group stryv-callout stryv-callout--warn"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Maak eerst een back-up</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Deze actie past je database en uploads-map aan. Zonder Origineel bewaren kun je het niet terugdraaien.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Controleer je instellingen en sla ze op. De huidige instellingen worden gebruikt.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Klik rechts onder <strong>Bestaande afbeeldingen</strong> op <strong>Converteer bestaande afbeeldingen</strong> en bevestig.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Je ziet een voortgangsbalk. Je kunt de pagina sluiten: de conversie gaat door op de achtergrond.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-bestaand-bezig-741b8b57.webp" alt="Het blok Bestaande afbeeldingen tijdens een conversie, met voortgangsbalk, het aantal geconverteerde afbeeldingen, het aantal dat nog moet en een Stop-knop."/><figcaption class="wp-element-caption">Tijdens de conversie: voortgang, aantallen en een Stop-knop.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-bestaand-klaar-72f477bb.webp" alt="Het blok Bestaande afbeeldingen na afloop, met voortgangsbalk op 100 procent en het aantal geconverteerde afbeeldingen."/><figcaption class="wp-element-caption">Na afloop.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Wat er allemaal wordt bijgewerkt</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>De afbeelding zelf en alle thumbnails, opnieuw aangemaakt in het nieuwe formaat.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Verwijzingen in berichten, pagina’s en samenvattingen.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Verwijzingen in aangepaste velden en opties, ook in JSON-data van bijvoorbeeld Elementor en in geserialiseerde data.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Na afloop worden bekende caches geleegd: Elementor, LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache en Autoptimize.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Overgeslagen afbeeldingen</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Afbeeldingen waarvan de omzetting niet kleiner uitvalt, of die niet gelezen kunnen worden, worden overgeslagen. Verander je later de kwaliteit, dan kun je ze met <strong>Overgeslagen opnieuw proberen</strong> nogmaals laten verwerken. Met <strong>Stop</strong> onderbreek je de taak. Je kunt hem later gewoon opnieuw starten.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"stryv-callout"} -->
+<div class="wp-block-group stryv-callout"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">Hoe werkt “op de achtergrond”?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>De plugin gebruikt WP-Cron en werkt in porties van ongeveer 20 seconden. Staat WP-Cron uit op jouw site, dan zorgt de geopende instellingenpagina dat de taak doorloopt. Voor grote sites is WP-CLI de beste keuze.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"stryv-callout stryv-callout--warn"} -->
+<div class="wp-block-group stryv-callout stryv-callout--warn"><!-- wp:heading {"level":3,"className":"stryv-callout__title"} -->
+<h3 class="wp-block-heading stryv-callout__title">AVIF vraagt veel van je server</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Het omzetten naar AVIF is zwaar. Op goedkope hosting kan het geheugen of de uitvoertijd tekortschieten. Begin dan met WebP, of gebruik WP-CLI.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"terugdraaien","className":"stryv-doc__sec"} -->
+<section id="terugdraaien" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Terugdraaien</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Terugdraaien kan voor afbeeldingen waarvan je het origineel hebt bewaard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Eén afbeelding:</strong> open de mediabibliotheek in lijstweergave. In de kolom <em>Optimalisatie</em> staat bij elke omgezette afbeelding de besparing, en een link <strong>Herstel origineel</strong>. In de rasterweergave vind je dezelfde informatie in de details van de afbeelding.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Alles tegelijk:</strong> klik op de instellingenpagina op <strong>Herstel alle originelen</strong>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-media-optimalisatie-b00fddee.webp" alt="De mediabibliotheek in lijstweergave met de kolom Optimalisatie: per afbeelding de besparing en een link Herstel origineel."/><figcaption class="wp-element-caption">De kolom Optimalisatie in de mediabibliotheek.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Bij herstellen komt het originele bestand terug, worden de thumbnails opnieuw gemaakt, worden de verwijzingen in je content teruggezet en worden de WebP- en AVIF-bestanden (ook de AVIF-extra’s) verwijderd. Een hersteld bestand wordt niet automatisch opnieuw omgezet.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"redirects","className":"stryv-doc__sec"} -->
+<section id="redirects" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Redirects</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Na een bulk-conversie bestaan de oude <code>.jpg</code>- en <code>.png</code>-bestanden niet meer, tenzij je het origineel bewaart. Links van buiten je site naar die bestanden, zoals Google Afbeeldingen, andere websites of mails, zouden dan een foutmelding geven.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Daarom stuurt de plugin zulke verzoeken door met een permanente (301) doorverwijzing naar de nieuwe afbeelding. Dat behoudt ook je SEO. Dit staat standaard aan en kan in de instellingen uit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Redirects werken alleen als je server verzoeken voor ontbrekende bestanden doorgeeft aan WordPress. Dat is bij de standaardinstellingen van Apache en nginx het geval.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"statistieken","className":"stryv-doc__sec"} -->
+<section id="statistieken" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Statistieken en dashboard</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bovenaan de instellingenpagina zie je in drie kaarten hoeveel je hebt bespaard (met een ring in procenten), hoeveel afbeeldingen WebP of AVIF zijn, en het totaal vóór en na. In de mediabibliotheek staat per afbeelding de besparing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-statistieken-0d6b1e1f.webp" alt="Drie statistiekkaarten: totaal bespaard met een ring in procenten, het aantal geoptimaliseerde afbeeldingen per formaat, en een balk voor en na."/><figcaption class="wp-element-caption">De drie statistiekkaarten bovenaan.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>De cijfers gaan over het hoofdbestand van elke afbeelding. De thumbnails worden ook kleiner, maar die tellen niet mee. Afbeeldingen die al WebP of AVIF waren toen ze werden toegevoegd, tellen wel mee in de aantallen, maar niet in de besparing: van die afbeeldingen is het origineel niet bekend. Een korte melding onder de balken laat dan zien om hoeveel afbeeldingen het gaat.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Blok op het dashboard</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Op het WordPress-dashboard (het scherm direct na het inloggen) staat een blok <strong>Next-Gen Images</strong>, zichtbaar voor beheerders. Je ziet daar in één oogopslag:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>hoeveel je hebt bespaard, in procenten en in MB of GB;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>het aantal geoptimaliseerde afbeeldingen, het aantal WebP en AVIF en het aantal bewaarde originelen;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>de voortgang van een lopende conversie, die vanzelf bijwerkt;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>een melding bij overgeslagen afbeeldingen of problemen met de server;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>een knop om de conversie te starten of te pauzeren, en een link naar de instellingen.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-dashboard-016e3ac6.webp" alt="Het blok Next-Gen Images op het WordPress-dashboard met besparing, aantallen en een knop om de conversie te starten."/><figcaption class="wp-element-caption">Het blok op het WordPress-dashboard.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Zoals elk dashboardblok kun je het verslepen, inklappen of verbergen via Scherminstellingen bovenaan het dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Serverchecks</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Op de instellingenpagina staat rechts een lijst met controles: WebP- en AVIF-ondersteuning, PHP- en WordPress-versie, WP-Cron en de geheugenlimiet. Bovenin de paginakop toont een label <strong>Alles werkt</strong>, <strong>Let op</strong> of <strong>Niet beschikbaar</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-serverchecks-77e64307.webp" alt="Het blok Serverchecks met groene vinkjes bij WebP-ondersteuning, AVIF-ondersteuning, PHP- en WordPress-versie, WP-Cron en geheugenlimiet."/><figcaption class="wp-element-caption">De serverchecks.</figcaption></figure>
+<!-- /wp:image --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"wp-cli","className":"stryv-doc__sec"} -->
+<section id="wp-cli" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">WP-CLI</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Heb je veel afbeeldingen, of toegang tot de command line? Dan zijn deze commando’s de snelste en betrouwbaarste manier:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>wp awo convert [--limit=&lt;aantal&gt;]   # bestaande afbeeldingen omzetten
+wp awo avif [--limit=&lt;aantal&gt;]      # AVIF-extra’s maken naast bestaande WebP’s
+wp awo restore [--limit=&lt;aantal&gt;]   # bewaarde originelen terugzetten
+wp awo stats                        # besparing tot nu toe</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Met <code>--limit</code> verwerk je een beperkt aantal per keer, handig om eerst te testen.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"updates","className":"stryv-doc__sec"} -->
+<section id="updates" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Updates</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Next-Gen Images werkt zichzelf bij via GitHub. Nieuwe versies verschijnen onder <strong>Dashboard › Updates</strong> en in de pluginlijst, net als bij plugins uit de officiële plugin-directory. Je kunt met één klik updaten, of in de pluginlijst automatische updates inschakelen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":true},"className":"stryv-shot"} -->
+<figure class="wp-block-image size-full stryv-shot"><img src="stryv-img://next-gen-images-updates-d9c40d10.webp" alt="Het blok Updates met de huidige versie, de status Up-to-date en de knop Controleer op updates."/><figcaption class="wp-element-caption">Het blok Updates op de instellingenpagina.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>WordPress controleert zelf regelmatig op een nieuwe versie. De plugin vraagt GitHub hooguit eens per zes uur.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Wil je direct controleren? Klik op <strong>Controleer op updates</strong> in de pluginlijst of op de instellingenpagina.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Er wordt alleen contact gemaakt met de publieke GitHub-API. Er worden geen gegevens over je site verstuurd.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Bij elke update zie je onder <strong>Details bekijken</strong> wat er is veranderd.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"faq","className":"stryv-doc__sec"} -->
+<section id="faq" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Veelgestelde vragen</h2>
+<!-- /wp:heading -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Er staat dat mijn server geen WebP of AVIF ondersteunt.</summary><!-- wp:paragraph -->
+<p>Je server mist Imagick of GD met WebP-ondersteuning. Vraag je hoster dit in te schakelen. Voor AVIF is bovendien WordPress 6.5 of nieuwer nodig, en op GD ook PHP 8.1 of nieuwer.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Ik koos AVIF, maar er komt WebP uit.</summary><!-- wp:paragraph -->
+<p>Dan ondersteunt je server of je WordPress-versie AVIF niet. Op de instellingenpagina staat in dat geval een waarschuwing. De plugin valt dan automatisch terug op WebP, zodat uploads niet mislukken.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Een afbeelding is niet omgezet.</summary><!-- wp:paragraph -->
+<p>Dat gebeurt als het resultaat niet kleiner is dan het origineel, bijvoorbeeld bij een al sterk gecomprimeerd bestand, of als het bestand niet gelezen kan worden. De afbeelding blijft dan zoals hij was. Na een wijziging van de kwaliteit kun je hem opnieuw laten proberen.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>De conversie lijkt vast te zitten.</summary><!-- wp:paragraph -->
+<p>Staat WP-Cron uit op je site, dan loopt de taak alleen door zolang de instellingenpagina openstaat. Open de pagina opnieuw, of gebruik <code>wp awo convert</code>. Gaat het geheugen of de uitvoertijd op, dan helpt het om eerst WebP te gebruiken en de kwaliteit of maximale afmeting te verlagen.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Mijn afbeeldingen zien er na de conversie nog hetzelfde uit op de site.</summary><!-- wp:paragraph -->
+<p>Leeg je cache, bij je cachingplugin, je CDN en je browser. De plugin leegt bekende cachingplugins na een bulk-conversie, maar niet elke CDN.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Werkt het met Elementor en andere paginabouwers?</summary><!-- wp:paragraph -->
+<p>Ja. Verwijzingen in de opgeslagen data van paginabouwers worden meegenomen, ook in JSON. Verwijzingen die in een PHP-object zijn opgeslagen worden bewust met rust gelaten om data niet te beschadigen. Controleer na een bulk-conversie dus even je belangrijkste pagina’s, zoals de header, het logo en sliders.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Ondersteunen alle browsers WebP en AVIF?</summary><!-- wp:paragraph -->
+<p>WebP wordt door alle gangbare browsers ondersteund. AVIF ook door de huidige versies van de grote browsers, maar niet door heel oude. Kies je alleen AVIF, dan zien bezoekers met zo’n oude browser de afbeelding niet. Met AVIF + WebP krijgen zij gewoon de WebP.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Ik koos AVIF + WebP, maar zie geen <code>&lt;picture&gt;</code> op mijn site.</summary><!-- wp:paragraph -->
+<p>Controleer of er AVIF-bestanden bestaan: zie het getal bij “met AVIF-extra” op de instellingenpagina, en start zo nodig <strong>Maak AVIF-extra’s</strong>. Alleen afbeeldingen waarvoor alle gebruikte bestanden een AVIF hebben worden omgezet. Staat er een cachingplugin op, leeg dan de cache. Is <code>ngi_picture_output</code> uitgezet in je thema, dan blijft de uitvoer ook ongewijzigd.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>PageSpeed meldt dat een afbeelding groter is dan nodig.</summary><!-- wp:paragraph -->
+<p>Zet in de instellingen <strong>Juiste afbeeldingsgrootte kiezen</strong> aan. Wil je het nauwkeuriger, zet dan ook <strong>Echte breedte meten in de browser</strong> aan. Leeg daarna je cache en test opnieuw. Zie <a href="#instellingen">Instellingen</a> voor details.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Waarom staat er 0,0 B bespaard terwijl er afbeeldingen zijn?</summary><!-- wp:paragraph -->
+<p>De besparing wordt alleen berekend voor afbeeldingen die de plugin zelf van JPEG of PNG heeft omgezet. Waren je afbeeldingen al WebP of AVIF toen je ze toevoegde, dan is het origineel niet bekend. Ze tellen mee in de aantallen, maar niet in de besparing.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"verwijderen","className":"stryv-doc__sec"} -->
+<section id="verwijderen" class="wp-block-group stryv-doc__sec"><!-- wp:heading -->
+<h2 class="wp-block-heading">Verwijderen</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Deactiveren laat alles staan. Verwijder je de plugin helemaal, dan worden instellingen, statistieken, de koppeling met bewaarde originelen en de redirects gewist. Bewaarde originele bestanden en AVIF-extra’s blijven in je uploads-map staan, maar kunnen daarna niet meer automatisch worden hersteld of opgeruimd. Haal dus eerst zo nodig je originelen terug en gebruik <strong>AVIF-extra’s verwijderen</strong> als je die niet wilt houden.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"contact","className":"stryv-wrap stryv-section"} -->
+<section id="contact" class="wp-block-group stryv-wrap stryv-section"><!-- wp:group {"className":"stryv-cta"} -->
+<div class="wp-block-group stryv-cta"><!-- wp:group {"className":"stryv-cta__text"} -->
+<div class="wp-block-group stryv-cta__text"><!-- wp:heading -->
+<h2 class="wp-block-heading">Kom je er niet uit?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"stryv-lead"} -->
+<p class="stryv-lead">Als klant van STRYV kun je altijd even bellen of mailen. We denken graag mee.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"className":"stryv-cta__buttons"} -->
+<div class="wp-block-buttons stryv-cta__buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:happier@stryv.nl">Mail STRYV</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline-light"} -->
+<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="tel:+31495234444">Bel 0495 234 444</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->

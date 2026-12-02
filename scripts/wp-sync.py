@@ -30,7 +30,10 @@ import pathlib
 import re
 import sys
 
-import requests
+try:
+    import requests
+except ImportError:  # alleen nodig voor het rechtstreeks schrijven naar de site
+    requests = None
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import wp_blocks  # noqa: E402
