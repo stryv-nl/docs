@@ -94,15 +94,33 @@ class WP:
         res = self.get('/pages', slug=slug, parent=parent, status='any', context='edit', per_page=5)
         return res[0] if res else None
 
+    def load_media(self):
+        """Leest de bestaande mediabibliotheek in één keer in, zodat niet per afbeelding gezocht hoeft te worden."""
+        self.media = {}
+        page = 1
+        while True:
+            r = self._send('GET', self.base + '/media', params={
+                'per_page': 100, 'page': page, 'orderby': 'date', 'order': 'desc',
+                '_fields': 'id,slug,source_url'}, timeout=60)
+            if r.status_code == 400:  # voorbij de laatste pagina
+                break
+            items = self._check(r)
+            for m in items:
+                self.media[m['slug']] = m
+            if len(items) < 100 or page >= 20:
+                break
+            page += 1
+        print(f'{len(self.media)} bestaande mediabestand(en) ingelezen')
+
     def upload(self, name, data, alt):
         slug = pathlib.Path(name).stem.lower()
-        found = self.get('/media', slug=slug, per_page=1)
+        found = self.media.get(slug)
         if found:
-            return {'id': found[0]['id'], 'url': found[0]['source_url'], 'new': False}
+            return {'id': found['id'], 'url': found['source_url'], 'new': False}
         mime = mimetypes.guess_type(name)[0] or 'application/octet-stream'
-        m = self.post('/media', data=data, headers={
+        m = self.post('/media', data=data, params={'alt_text': alt, 'title': slug}, headers={
             'Content-Disposition': f'attachment; filename="{name}"', 'Content-Type': mime})
-        self.post(f'/media/{m["id"]}', json={'alt_text': alt, 'title': slug})
+        self.media[slug] = {'id': m['id'], 'slug': slug, 'source_url': m['source_url']}
         return {'id': m['id'], 'url': m['source_url'], 'new': True}
 
 
@@ -163,6 +181,7 @@ def main():
             sys.exit(f'ontbrekende instelling(en): {", ".join(missing)}. Zet ze als GitHub-secret (zie README).')
         wp = WP(env['WP_URL'].strip(), env['WP_USER'].strip(), env['WP_APP_PASSWORD'].strip())
         wp.preflight()
+        wp.load_media()
 
     report = {'changed': 0, 'images': set()}
     cache = {}
