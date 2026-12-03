@@ -72,6 +72,39 @@
         "next-gen-images-serverchecks-77e64307.webp",
         "next-gen-images-updates-d9c40d10.webp"
       ]
+    },
+    "consenti": {
+      "title": "Consenti",
+      "parent": "consenti",
+      "pages": {
+        "handleiding": {
+          "title": "Handleiding Consenti",
+          "file": "consenti/handleiding.html",
+          "hash": "fad820a098d727b5f191b7734b035c21c6e27d4b"
+        },
+        "changelog": {
+          "title": "Changelog Consenti",
+          "file": "consenti/changelog.html",
+          "hash": "763e730af95d387281ba8c08e32bb696907d2623"
+        }
+      },
+      "images": [
+        "consenti-geen-banner-f448f8c5.webp",
+        "consenti-banner-nodig-d4ee9f6a.webp",
+        "consenti-gevonden-526c3e23.webp",
+        "consenti-melding-73595102.webp",
+        "consenti-instellingen-9d8b27e6.webp",
+        "consenti-site-banner-a8670e2c.webp",
+        "consenti-site-keuze-2177a23d.webp",
+        "consenti-site-mobiel-ee813260.webp",
+        "consenti-site-geblokkeerd-2925ad7f.webp",
+        "consenti-kleuren-bff04360.webp",
+        "consenti-teksten-d34ff640.webp",
+        "consenti-privacy-gegevens-ca55ce7e.webp",
+        "consenti-privacy-soorten-bbef55d6.webp",
+        "consenti-privacy-voorbeeld-4473807e.webp",
+        "consenti-privacy-todo-f8f8c3d7.webp"
+      ]
     }
   }
 }
