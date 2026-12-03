@@ -1,6 +1,7 @@
 {
   "plugins": {
     "rankpilot-pro": { "title": "RankPilot Pro", "parent": "rankpilot-pro" },
-    "next-gen-images": { "title": "Next-Gen Images", "parent": "next-gen-images" }
+    "next-gen-images": { "title": "Next-Gen Images", "parent": "next-gen-images" },
+    "consenti": { "title": "Consenti", "parent": "consenti" }
   }
 }

@@ -2,7 +2,7 @@
 """Maakt <plugin>/changelog/index.html uit CHANGELOG.md van de pluginrepo.
 
 Gebruik: python3 scripts/changelog.py [plugin] [pad/naar/CHANGELOG.md]
-  plugin  next-gen-images (standaard) of rankpilot-pro
+  plugin  next-gen-images (standaard), rankpilot-pro of consenti
 Standaard wordt de laatste versie van GitHub (main) opgehaald.
 """
 import html, re, sys, urllib.request, pathlib
@@ -10,6 +10,7 @@ import html, re, sys, urllib.request, pathlib
 PLUGINS = {
     'next-gen-images': {'repo': 'wp-next-gen-images', 'tpl': 'changelog.tpl.html'},
     'rankpilot-pro': {'repo': 'wp-rankpilot-pro', 'tpl': 'changelog.rankpilot-pro.tpl.html'},
+    'consenti': {'repo': 'wp-consenti', 'tpl': 'changelog.consenti.tpl.html', 'download': False},
 }
 args = sys.argv[1:]
 plugin = args.pop(0) if args and args[0] in PLUGINS else 'next-gen-images'
@@ -37,12 +38,17 @@ months = ['januari','februari','maart','april','mei','juni','juli','augustus','s
 def nl(d):
     y, m, dd = d.split('-'); return f'{int(dd)} {months[int(m)-1]} {y}'
 
+def download(v):
+    if not conf.get('download', True):
+        return ''
+    return f' · <a href="https://github.com/stryv-nl/{conf["repo"]}/releases/tag/v{v}">Download</a>'
+
 body = ''
 for i, r in enumerate(releases):
     lis = ''.join(f'<li>{inline(x)}</li>' for x in r['items'])
     tag = ' <span class="tag">Nieuwste</span>' if i == 0 else ''
     body += (f'<section id="v{r["v"]}"><h2>Versie {r["v"]}{tag}</h2>'
-             f'<p class="date">{nl(r["d"])} · <a href="https://github.com/stryv-nl/{conf["repo"]}/releases/tag/v{r["v"]}">Download</a></p><ul>{lis}</ul></section>\n')
+             f'<p class="date">{nl(r["d"])}{download(r["v"])}</p><ul>{lis}</ul></section>\n')
 
 tpl = (root / 'scripts' / conf['tpl']).read_text(encoding='utf-8')
 out = root / plugin / 'changelog' / 'index.html'

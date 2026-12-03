@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consenti: handleiding</title>
+<meta name="description" content="Handleiding voor Consenti, de WordPress-plugin van STRYV voor cookies en privacy.">
+<link rel="stylesheet" href="../assets/stryv-ds.css">
+</head>
+<body>
+<div class="layout">
+
+  <nav class="toc" aria-label="Inhoud">
+    <a href="https://www.stryv.nl" aria-label="STRYV"><img class="logo" src="../assets/stryv-logo.svg" alt="STRYV"></a>
+    <ol>
+      <li><a href="#wat-het-doet">Wat het doet</a></li>
+      <li><a href="#installeren">Installeren</a></li>
+      <li><a href="#scannen">Scannen en de uitkomst</a></li>
+      <li><a href="#meldingen">Opnieuw scannen en meldingen</a></li>
+      <li><a href="#instellingen">Instellingen</a></li>
+      <li><a href="#banner">De banner</a></li>
+      <li><a href="#uiterlijk">Kleuren en teksten</a></li>
+      <li><a href="#privacyverklaring">Privacyverklaring</a></li>
+      <li><a href="#advertenties">AdSense en Ad Manager</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#faq">Veelgestelde vragen</a></li>
+      <li><a href="#verwijderen">Verwijderen</a></li>
+      <li><a href="changelog/">Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Handleiding</p>
+      <h1>Consenti<span class="ver">v0.2.2</span></h1>
+      <p class="lead">Weet of je site een cookiebanner nodig heeft, en toon hem alleen als dat moet.</p>
+      <div class="buttons">
+        <a class="btn" href="changelog/">Changelog</a>
+      </div>
+    </header>
+
+    <section id="wat-het-doet">
+      <h2>Wat het doet</h2>
+      <p>Consenti kijkt wat je site laadt, zegt in gewone taal of een cookiebanner nodig is en toont de banner alleen als dat moet.</p>
+      <ul>
+        <li><strong>Scannen:</strong> trackers, ingesloten video’s en kaarten worden herkend, elke dag en na updates opnieuw.</li>
+        <li><strong>Eerlijke uitkomst:</strong> geen banner nodig, controleer een paar dingen, of banner nodig.</li>
+        <li><strong>Banner in je eigen kleuren</strong>, in het Nederlands, Engels, Duits, Frans of Spaans.</li>
+        <li><strong>Google Consent Mode v2</strong> met de vier signalen standaard op geweigerd.</li>
+        <li><strong>Concept van een privacyverklaring</strong> op basis van de scan en je bedrijfsgegevens.</li>
+      </ul>
+      <div class="callout warn">
+        <p><strong>Geen juridisch advies</strong>
+        De uitkomst is een inschatting op basis van wat de scanner op je site vindt. Een privacyverklaring blijft ook zonder banner verplicht.</p>
+      </div>
+    </section>
+
+    <section id="installeren">
+      <h2>Installeren</h2>
+      <h3>Vereisten</h3>
+      <ul>
+        <li>WordPress 6.0 of nieuwer.</li>
+        <li>PHP 7.4 of nieuwer.</li>
+      </ul>
+      <h3>Stappen</h3>
+      <p>Consenti is er voor klanten van STRYV. Heb je het zipbestand (<code>consenti.zip</code>) van ons gekregen en wil je hem zelf installeren? Dan werkt het zo:</p>
+      <ol class="steps">
+        <li>Ga in WordPress naar <strong>Plugins › Nieuwe plugin › Plugin uploaden</strong> en kies de zip.</li>
+        <li>Klik op <strong>Activeren</strong>.</li>
+        <li>Open <strong>Consenti</strong> in het beheermenu aan de linkerkant.</li>
+        <li>Klik op <strong>Nu scannen</strong>.</li>
+      </ol>
+      <div class="callout">
+        <p><strong>Nog niet gescand?</strong>
+        Zolang er geen scan is, toont Consenti voor de zekerheid een banner.</p>
+      </div>
+    </section>
+
+    <section id="scannen">
+      <h2>Scannen en de uitkomst</h2>
+      <p>De scanner haalt de homepage, de privacypagina en een paar recent gewijzigde pagina’s en berichten op, samen maximaal zes. Bovenaan het scherm zie je de uitkomst.</p>
+      <figure class="shot"><img src="img/geen-banner.webp" alt="Het dashboard van Consenti met de uitkomst Geen banner nodig en de knop Nu scannen." loading="lazy"><figcaption>Een site zonder trackers: geen banner nodig.</figcaption></figure>
+      <figure class="shot"><img src="img/banner-nodig.webp" alt="Het dashboard met de melding over nieuw gevonden trackers en de uitkomst Banner nodig." loading="lazy"><figcaption>Zodra er trackers bij komen, verandert de uitkomst.</figcaption></figure>
+      <p>Onder <strong>Wat is er gevonden</strong> staat per onderdeel wat het is, of er toestemming voor nodig is, op hoeveel pagina’s het staat en wat je eraan kunt doen.</p>
+      <figure class="shot"><img src="img/gevonden.webp" alt="Tabel met Google Analytics, Google Maps en YouTube, elk met Toestemming nodig en een advies." loading="lazy"><figcaption>De bevindingen met advies.</figcaption></figure>
+      <div class="callout warn">
+        <p><strong>Wat de scanner niet ziet</strong>
+        De scanner leest de HTML. Scripts die pas later via JavaScript worden geladen, bijvoorbeeld via Google Tag Manager, zijn niet te zien. Tag Manager zelf geldt daarom altijd als toestemming nodig.</p>
+      </div>
+    </section>
+
+    <section id="meldingen">
+      <h2>Opnieuw scannen en meldingen</h2>
+      <p>Consenti scant elke dag, en kort na een update van een plugin, thema of WordPress en na het activeren of deactiveren van een plugin. Dit loopt via de planner van WordPress (WP-Cron). Verschijnt er een nieuwe tracker, dan krijg je een melding in het beheer en een e-mail.</p>
+      <figure class="shot"><img src="img/melding.webp" alt="Waarschuwing in het WordPress-beheer: nieuwe tracker gevonden, met een link om te bekijken wat dit betekent." loading="lazy"><figcaption>De melding in het beheer.</figcaption></figure>
+      <p>Met <strong>Gezien</strong> op het Consenti-scherm haal je de melding weg.</p>
+    </section>
+
+    <section id="instellingen">
+      <h2>Instellingen</h2>
+      <figure class="shot"><img src="img/instellingen.webp" alt="De instellingen Banner tonen, Consent Mode en Meldingen naar." loading="lazy"><figcaption>Wanneer de banner verschijnt en wie bericht krijgt.</figcaption></figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Instelling</th><th>Standaard</th><th>Wat het doet</th></tr></thead>
+        <tbody>
+          <tr><td>Banner tonen</td><td>Automatisch</td><td>Automatisch (alleen als de scan toestemming nodig vindt), altijd of nooit.</td></tr>
+          <tr><td>Consent Mode</td><td>Basic</td><td>Basic: trackers laden pas na toestemming. Advanced: tags laden altijd en Google krijgt alleen de signalen.</td></tr>
+          <tr><td>Meldingen naar</td><td>Beheerder</td><td>Het e-mailadres voor meldingen. Leeg is het beheerdersadres.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="banner">
+      <h2>De banner</h2>
+      <p>Bezoekers kunnen alles accepteren, alleen het noodzakelijke toestaan of zelf kiezen. De knoppen zijn standaard gelijkwaardig.</p>
+      <figure class="shot"><img src="img/site-banner.webp" alt="Een website met linksonder de cookiebanner en in de pagina een geblokkeerde YouTube-video." loading="lazy"><figcaption>De banner op de site.</figcaption></figure>
+      <figure class="shot"><img src="img/site-keuze.webp" alt="De banner met de keuzes Noodzakelijk, Statistieken en Marketing en externe inhoud." loading="lazy"><figcaption>Na een klik op Instellingen kiest de bezoeker zelf.</figcaption></figure>
+      <figure class="shot tiny"><img src="img/site-mobiel.webp" alt="De cookiebanner op een telefoonscherm met drie knoppen onder elkaar." loading="lazy"><figcaption>Op de telefoon.</figcaption></figure>
+      <h3>Geblokkeerde inhoud</h3>
+      <p>In Basic-modus worden scripts en ingesloten inhoud die toestemming vragen pas geladen na een keuze. Op de plek van een video of kaart staat een melding met de knop <strong>Toestemming geven</strong>.</p>
+      <figure class="shot"><img src="img/site-geblokkeerd.webp" alt="Een melding dat YouTube pas wordt getoond na toestemming, met de knop Toestemming geven." loading="lazy"><figcaption>Een geblokkeerde video na de keuze Alleen noodzakelijke.</figcaption></figure>
+      <h3>Keuze wijzigen</h3>
+      <p>Zet de shortcode <code>[consenti_instellingen]</code> bijvoorbeeld in de footer. Bezoekers krijgen dan een link waarmee ze hun keuze kunnen aanpassen. De keuze wordt 180 dagen onthouden in de cookie <code>consenti</code>.</p>
+    </section>
+
+    <section id="uiterlijk">
+      <h2>Kleuren en teksten</h2>
+      <p>Stel achtergrond, tekst en accent in op je huisstijl. Het voorbeeld past live mee en Consenti waarschuwt als iets slecht leesbaar is.</p>
+      <figure class="shot"><img src="img/kleuren.webp" alt="Kleurvelden voor achtergrond, tekst, accent en de accepteerknop, met een voorbeeld van de banner." loading="lazy"><figcaption>Kleuren met live voorbeeld.</figcaption></figure>
+      <div class="callout warn">
+        <p><strong>Houd accepteren en weigeren gelijkwaardig</strong>
+        De accepteerknop kan een eigen vulling en rand krijgen. Een veel opvallendere accepteerknop kan als sturen worden gezien.</p>
+      </div>
+      <h3>Taal en teksten</h3>
+      <p>De banner volgt de taal van de site: Nederlands, Engels, Duits, Frans of Spaans. Andere talen krijgen Engels. De vertalingen zijn concepten, dus laat ze nakijken. Laat een veld leeg om de standaardtekst te gebruiken. Een eigen tekst geldt in alle talen. Knopteksten zijn maximaal 40 tekens.</p>
+      <figure class="shot"><img src="img/teksten.webp" alt="Velden voor de vijf knopteksten, de titel en de tekst van de banner." loading="lazy"><figcaption>Eigen teksten.</figcaption></figure>
+    </section>
+
+    <section id="privacyverklaring">
+      <h2>Privacyverklaring</h2>
+      <p>Onder <strong>Consenti › Privacyverklaring</strong> maak je een concepttekst. Vul je bedrijfsgegevens in, vink aan welke gegevens de site verzamelt en klik op <strong>Opslaan</strong>.</p>
+      <figure class="shot"><img src="img/privacy-gegevens.webp" alt="Formulier met bedrijfsnaam, KVK-nummer, adres, e-mailadres, hostingpartij en taal." loading="lazy"><figcaption>De bedrijfsgegevens.</figcaption></figure>
+      <figure class="shot"><img src="img/privacy-soorten.webp" alt="Vinkjes voor contactformulier, klanten, nieuwsbrief, webshop, account en reacties, elk met een bewaartermijn." loading="lazy"><figcaption>Welke gegevens de site verzamelt.</figcaption></figure>
+      <p>Diensten die de scan vindt komen er vanzelf in, per partij gegroepeerd. Wat ontbreekt staat als geel invulpunt in de tekst en onder <strong>Nog te doen</strong>.</p>
+      <figure class="shot"><img src="img/privacy-voorbeeld.webp" alt="Voorbeeld van de privacyverklaring met de bedrijfsgegevens, de verzamelde gegevens en Google als partij." loading="lazy"><figcaption>Het voorbeeld.</figcaption></figure>
+      <figure class="shot"><img src="img/privacy-todo.webp" alt="Lijst met openstaande taken bij de privacyverklaring." loading="lazy"><figcaption>De openstaande punten.</figcaption></figure>
+      <p>Kopieer de tekst, of klik op <strong>Maak conceptpagina</strong>. Er komt altijd een nieuwe conceptpagina; een bestaande pagina wordt nooit overschreven. Veranderen de gevonden diensten later, dan meldt Consenti dat.</p>
+      <div class="callout warn">
+        <p><strong>Laat de tekst nakijken</strong>
+        Het is een concept, geen juridisch advies. Controleer ook de links naar de privacyverklaringen van andere partijen.</p>
+      </div>
+    </section>
+
+    <section id="advertenties">
+      <h2>AdSense en Ad Manager</h2>
+      <p>Toont je site advertenties via AdSense of Ad Manager, dan is een door Google gecertificeerde toestemmingstool nodig. Consenti is dat niet. Het dashboard meldt dit; neem dan contact op met STRYV voor advies.</p>
+    </section>
+
+    <section id="updates">
+      <h2>Updates</h2>
+      <p>Nieuwe versies krijg je van STRYV. Upload de nieuwe zip onder <strong>Plugins › Nieuwe plugin › Plugin uploaden</strong> en kies voor het vervangen van de huidige versie. Je instellingen blijven staan.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Veelgestelde vragen</h2>
+      <details>
+        <summary>Ik zie geen banner op mijn site.</summary>
+        <p>Waarschijnlijk is die niet nodig volgens de laatste scan. Kijk bovenaan het Consenti-scherm. Wil je hem toch tonen, zet dan Banner tonen op Altijd.</p>
+      </details>
+      <details>
+        <summary>De scan kon geen enkele pagina ophalen.</summary>
+        <p>De server kan de eigen site dan niet bereiken. Vraag je hoster of de site zichzelf mag opvragen, bijvoorbeeld bij een firewall of wachtwoordbeveiliging.</p>
+      </details>
+      <details>
+        <summary>Ik gebruik een cacheplugin.</summary>
+        <p>Leeg de cache na het installeren en na het wijzigen van instellingen, en test daarna of de banner verschijnt en trackers pas na toestemming laden.</p>
+      </details>
+      <details>
+        <summary>Heb ik nog een cookieverklaring nodig?</summary>
+        <p>Consenti maakt geen aparte cookieverklaring. De privacyverklaring noemt wel de cookies en diensten.</p>
+      </details>
+    </section>
+
+    <section id="verwijderen">
+      <h2>Verwijderen</h2>
+      <p>Deactiveren laat de instellingen staan. Verwijder je de plugin helemaal, dan worden de instellingen, de scanresultaten en de bedrijfsgegevens voor de privacyverklaring gewist. Een pagina die je hebt gemaakt blijft bestaan.</p>
+    </section>
+
+    <footer class="site">
+      <span>Gemaakt door</span>
+      <a href="https://www.stryv.nl" aria-label="STRYV"><img class="logo" src="../assets/stryv-logo.svg" alt="STRYV"></a>
+      <span>&middot; <a href="https://www.stryv.nl">www.stryv.nl</a></span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

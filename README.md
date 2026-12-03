@@ -4,6 +4,7 @@ Handleidingen en changelogs van de WordPress-plugins van STRYV, gepubliceerd via
 
 | Plugin | Handleiding | Changelog |
 | --- | --- | --- |
+| Consenti | [consenti/](https://stryv-nl.github.io/docs/consenti/) | [changelog](https://stryv-nl.github.io/docs/consenti/changelog/) |
 | Next-Gen Images | [next-gen-images/](https://stryv-nl.github.io/docs/next-gen-images/) | [changelog](https://stryv-nl.github.io/docs/next-gen-images/changelog/) |
 | RankPilot Pro | [rankpilot-pro/](https://stryv-nl.github.io/docs/rankpilot-pro/) | [changelog](https://stryv-nl.github.io/docs/rankpilot-pro/changelog/) |
 
