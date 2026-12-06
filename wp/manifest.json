@@ -113,12 +113,12 @@
         "handleiding": {
           "title": "Handleiding Stayplan",
           "file": "stayplan/handleiding.html",
-          "hash": "2e3736fe10b48602950ef00bbdab40f5321d11cc"
+          "hash": "d38981162e069c6780122043b478ec9452748930"
         },
         "changelog": {
           "title": "Changelog Stayplan",
           "file": "stayplan/changelog.html",
-          "hash": "35ba381365b803073c7e29ecf643ab862ed42fed"
+          "hash": "4f3a8ba256f78f7b0b6a35642a69fa191996aab5"
         }
       },
       "images": [
@@ -130,7 +130,8 @@
         "stayplan-stayplan-agenda-f1c35d91.webp",
         "stayplan-stayplan-borg-7a83f8f4.webp",
         "stayplan-stayplan-schoonmaak-8fad2b70.webp",
-        "stayplan-stayplan-cijfers-bb107d6d.webp"
+        "stayplan-stayplan-cijfers-bb107d6d.webp",
+        "stayplan-stayplan-stijl-6ba09336.webp"
       ]
     }
   }
