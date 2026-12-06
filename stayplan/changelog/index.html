@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stayplan: changelog</title>
+<meta name="description" content="Alle versies van Stayplan, de WordPress-plugin van STRYV, met wat er per versie is veranderd.">
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f5f8;
+  --text: #0e0e12;
+  --muted: #4d5460;
+  --line: #d5d9e0;
+  --accent: #0e0e12;
+  --accent-text: #ffffff;
+  --note-bg: #f4f5f8;
+  --warn-bg: #fff6e0;
+  --warn-line: #e8c46a;
+  --code-bg: #eef0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111;
+    --surface: #1b1b1a;
+    --text: #f2f2f0;
+    --muted: #a3a39e;
+    --line: #2e2e2c;
+    --accent: #f2f2f0;
+    --accent-text: #111111;
+    --note-bg: #1b1b1a;
+    --warn-bg: #2a2310;
+    --warn-line: #7a6320;
+    --code-bg: #1f1f1d;
+  }
+  :root:not([data-theme="light"]) .logo { filter: invert(1); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.layout { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; gap: 0; } }
+
+nav.toc { position: sticky; top: 0; align-self: start; padding: 32px 0; max-height: 100vh; overflow-y: auto; }
+nav.toc .logo { height: 16px; width: auto; display: block; margin-bottom: 28px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+nav.toc li { margin: 0; }
+nav.toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--text); }
+@media (max-width: 860px) {
+  nav.toc { position: static; padding: 24px 0 8px; max-height: none; }
+  nav.toc ol { columns: 2; column-gap: 24px; }
+}
+
+main { padding: 32px 0 80px; min-width: 0; }
+header.hero { padding: 24px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; }
+.lead { font-size: 20px; color: var(--muted); margin: 0 0 24px; max-width: 38em; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 8px; border: 1px solid var(--accent); text-decoration: none; font-weight: 600; font-size: 16px; }
+.btn.primary { background: #c6ff3d; color: #0e0e12; }
+.btn.primary:hover { opacity: .88; }
+.btn.ghost:hover { background: var(--surface); }
+
+section { margin: 0 0 56px; }
+h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 16px; }
+h3 { font-size: 19px; margin: 28px 0 8px; }
+p { margin: 0 0 16px; max-width: 42em; }
+ul, ol.steps { margin: 0 0 16px; padding-left: 1.3em; max-width: 42em; }
+li { margin: 0 0 6px; }
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); padding: 2px 6px; border-radius: 5px; }
+pre { background: var(--code-bg); padding: 16px 18px; border-radius: 10px; overflow-x: auto; margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.callout { background: var(--note-bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 0 0 20px; max-width: 42em; }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+.callout p:last-child { margin-bottom: 0; }
+.callout strong:first-child { display: block; margin-bottom: 2px; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 16px; }
+th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+
+details { border-bottom: 1px solid var(--line); padding: 14px 0; max-width: 42em; }
+details summary { cursor: pointer; font-weight: 600; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+details[open] summary::after { content: "−"; }
+details p { margin: 10px 0 0; }
+
+footer.site { border-top: 1px solid var(--line); padding: 28px 0 0; color: var(--muted); font-size: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+footer.site .logo { height: 13px; width: auto; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+.wrap .logo { height: 16px; width: auto; display: block; margin-bottom: 36px; }
+.date { color: var(--muted); font-size: 15px; margin: -8px 0 12px; }
+.tag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--accent-text); border-radius: 999px; padding: 3px 10px; vertical-align: middle; margin-left: 8px; font-weight: 600; }
+.back { display: inline-block; margin: 0 0 20px; color: var(--muted); text-decoration: none; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="https://www.stryv.nl" aria-label="STRYV"><img class="logo" src="../../assets/stryv-logo.svg" alt="STRYV"></a>
+  <a class="back" href="../">&larr; Handleiding</a>
+  <header class="hero">
+    <p class="eyebrow">Changelog</p>
+    <h1>Stayplan</h1>
+    <p class="lead">Wat er per versie is veranderd. Nieuwe versies krijg je van STRYV.</p>
+  </header>
+<section id="v0.16.0"><h2>Versie 0.16.0 <span class="tag">Nieuwste</span></h2><p class="date">6 december 2026</p><ul><li>Nieuw (Pro): borg afhandelen na vertrek. Geef alles vrij of houd een deel in met reden en toelichting; de rest wordt teruggestort, de gast krijgt een mail, Vandaag herinnert je vóór je eigen termijn en een spreadsheet toont elke afhandeling voor je boekhouding.</li><li>Nieuw (Pro): schoonmaakrooster in de frontdesk met wisseldagen en de rol Stayplan cleaner. Een schoonmaker logt in met een link per e-mail, ziet alleen het rooster zonder namen of telefoonnummers en meldt een huisje schoon.</li></ul></section>
+<section id="v0.15.0"><h2>Versie 0.15.0</h2><p class="date">3 december 2026</p><ul><li>Nieuw (Pro): het scherm Cijfers in de frontdesk met maand, jaar, eigen periode en dit jaar tot nu, naast dezelfde periode een jaar eerder, met grafiek.</li></ul></section>
+<section id="v0.14.0"><h2>Versie 0.14.0</h2><p class="date">3 december 2026</p><ul><li>Nieuw (Pro): kortingen per huisje voor langer verblijf (tot drie stappen), vroeg boeken en last minute. Een gast krijgt de grootste korting die van toepassing is; kortingen tellen niet op. De oude korting voor 7 nachten blijft werken.</li><li>Nieuw (Pro): kortingscodes, aan te maken in de frontdesk onder Instellingen, als percentage of bedrag, met einddatum en maximaal aantal keer.</li><li>Nieuw (Pro): een seizoen kan kortingen voor vroeg boeken en last minute uitzetten.</li></ul></section>
+<section id="v0.13.1"><h2>Versie 0.13.1</h2><p class="date">2 december 2026</p><ul><li>Readme: naam van de bijdrager gecorrigeerd.</li></ul></section>
+<section id="v0.13.0"><h2>Versie 0.13.0</h2><p class="date">2 december 2026</p><ul><li>Nieuw (Pro): automatische vertaling van gastberichten met DeepL. Het staat uit tot je het aanzet en je eigen DeepL-sleutel invult. Het origineel blijft zichtbaar.</li><li>Nieuw: de kaart Deze maand op het scherm Vandaag van de frontdesk, met bezetting, nachten, geboekte waarde en ontvangen geld.</li></ul></section>
+<section id="v0.12.0"><h2>Versie 0.12.0</h2><p class="date">2 december 2026</p><ul><li>Twee edities uit één code: gratis Stayplan (één huisje, voor WordPress.org) en Stayplan Pro met licentie en updates van stryv.nl. Pro vervangt de gratis plugin bij het activeren.</li><li>Een verlopen licentie behoudt de Pro-functies; alleen de updates stoppen.</li></ul></section>
+<section id="v0.10.0"><h2>Versie 0.10.0</h2><p class="date">2 december 2026</p><ul><li>De frontdesk kan huisjes bewerken (gegevens, foto's, teksten per taal, seizoenen en prijzen, kosten en regels) en betalingen, facturen en e-mails instellen, en de gegevens van je bedrijf wijzigen.</li></ul></section>
+<section id="v0.9.0"><h2>Versie 0.9.0</h2><p class="date">2 december 2026</p><ul><li>Nieuw: de frontdesk op /frontdesk, een eenvoudige pagina buiten wp-admin voor iPad en iPhone: vandaag, boekingen, berichten, reviews en agenda met prijzen. Inloggen met een link per e-mail, zonder wachtwoord. Met app-icoon voor het beginscherm.</li></ul></section>
+<section id="v0.8.0"><h2>Versie 0.8.0</h2><p class="date">2 december 2026</p><ul><li>Nieuw: gastpagina Mijn boeking met status, betalen, andere data of een ander huisje aanvragen, berichten en een review na het verblijf.</li><li>Nieuw: reviews per huisje in alle talen, met filters, tot 3 foto's, jouw antwoord en lezen vóór publicatie.</li><li>Nieuw: gasten krijgen na vertrek een mail met een uitnodiging voor een review.</li></ul></section>
+<section id="v0.7.0"><h2>Versie 0.7.0</h2><p class="date">1 december 2026</p><ul><li>Nieuw: licentiesleutel invoeren voor updates via WordPress. Zonder licentie blijft Stayplan werken.</li></ul></section>
+<section id="v0.6.0"><h2>Versie 0.6.0</h2><p class="date">1 december 2026</p><ul><li>Nieuw: planning van aankomsten, vertrekken en schoonmaak, cijfers per jaar, maand en huisje, en export naar CSV.</li></ul></section>
+<section id="v0.5.0"><h2>Versie 0.5.0</h2><p class="date">1 december 2026</p><ul><li>Agendakoppelingen met boekingssites (iCal) in beide richtingen, en import van bestaande boekingen uit een CSV-bestand.</li></ul></section>
+<section id="v0.4.0"><h2>Versie 0.4.0</h2><p class="date">1 december 2026</p><ul><li>Online betalen met Mollie of Stripe, direct boeken, aanbetaling en restbetaling, borg, terugbetalingen, facturen en creditnota's.</li></ul></section>
+<section id="v0.3.0"><h2>Versie 0.3.0</h2><p class="date">1 december 2026</p><ul><li>Zoekblok, beschikbaarheid en boekingsaanvragen op de site, boekingen in de agenda, goedkeuren en afwijzen, e-mails in de taal van de gast en de rol Stayplan manager.</li></ul></section>
+<section id="v0.2.0"><h2>Versie 0.2.0</h2><p class="date">1 december 2026</p><ul><li>Prijsperiodes met prioriteit, extra kosten en boekregels, en een agenda om dagen te blokkeren en prijzen te wijzigen.</li></ul></section>
+
+  <footer class="site">
+    <span>Gemaakt door</span>
+    <a href="https://www.stryv.nl" aria-label="STRYV"><img class="logo" src="../../assets/stryv-logo.svg" alt="STRYV"></a>
+    <span>&middot; <a href="https://www.stryv.nl">www.stryv.nl</a></span>
+  </footer>
+</div>
+</body>
+</html>

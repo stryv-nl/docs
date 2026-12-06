@@ -6,6 +6,7 @@ Handleidingen en changelogs van de WordPress-plugins van STRYV, gepubliceerd via
 | --- | --- | --- |
 | Consenti | [consenti/](https://stryv-nl.github.io/docs/consenti/) | [changelog](https://stryv-nl.github.io/docs/consenti/changelog/) |
 | Next-Gen Images | [next-gen-images/](https://stryv-nl.github.io/docs/next-gen-images/) | [changelog](https://stryv-nl.github.io/docs/next-gen-images/changelog/) |
+| Stayplan | [stayplan/](https://stryv-nl.github.io/docs/stayplan/) | [changelog](https://stryv-nl.github.io/docs/stayplan/changelog/) |
 | RankPilot Pro | [rankpilot-pro/](https://stryv-nl.github.io/docs/rankpilot-pro/) | [changelog](https://stryv-nl.github.io/docs/rankpilot-pro/changelog/) |
 
 ## Handleidingen op stryv.nl
@@ -35,6 +36,7 @@ De changelog wordt gemaakt uit `CHANGELOG.md` in de pluginrepo:
 ```
 python3 scripts/changelog.py                # Next-Gen Images
 python3 scripts/changelog.py rankpilot-pro  # RankPilot Pro
+python3 scripts/changelog.py stayplan ../wp-stayplan/CHANGELOG.md  # Stayplan (repo is privé: geef het pad mee)
 ```
 
 Commit daarna `<plugin>/changelog/index.html`.

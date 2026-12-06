@@ -2,7 +2,8 @@
 """Maakt <plugin>/changelog/index.html uit CHANGELOG.md van de pluginrepo.
 
 Gebruik: python3 scripts/changelog.py [plugin] [pad/naar/CHANGELOG.md]
-  plugin  next-gen-images (standaard), rankpilot-pro of consenti
+  plugin  next-gen-images (standaard), rankpilot-pro, consenti of stayplan
+  (stayplan: geef het pad naar CHANGELOG.md mee, de repo is privé)
 Standaard wordt de laatste versie van GitHub (main) opgehaald.
 """
 import html, re, sys, urllib.request, pathlib
@@ -11,6 +12,7 @@ PLUGINS = {
     'next-gen-images': {'repo': 'wp-next-gen-images', 'tpl': 'changelog.tpl.html'},
     'rankpilot-pro': {'repo': 'wp-rankpilot-pro', 'tpl': 'changelog.rankpilot-pro.tpl.html'},
     'consenti': {'repo': 'wp-consenti', 'tpl': 'changelog.consenti.tpl.html', 'download': False},
+    'stayplan': {'repo': 'wp-stayplan', 'tpl': 'changelog.stayplan.tpl.html', 'download': False},
 }
 args = sys.argv[1:]
 plugin = args.pop(0) if args and args[0] in PLUGINS else 'next-gen-images'

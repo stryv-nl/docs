@@ -1,7 +1,20 @@
 {
   "plugins": {
-    "rankpilot-pro": { "title": "RankPilot Pro", "parent": "rankpilot-pro" },
-    "next-gen-images": { "title": "Next-Gen Images", "parent": "next-gen-images" },
-    "consenti": { "title": "Consenti", "parent": "consenti" }
+    "rankpilot-pro": {
+      "title": "RankPilot Pro",
+      "parent": "rankpilot-pro"
+    },
+    "next-gen-images": {
+      "title": "Next-Gen Images",
+      "parent": "next-gen-images"
+    },
+    "consenti": {
+      "title": "Consenti",
+      "parent": "consenti"
+    },
+    "stayplan": {
+      "title": "Stayplan",
+      "parent": "stayplan"
+    }
   }
 }

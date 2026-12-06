@@ -105,6 +105,33 @@
         "consenti-privacy-voorbeeld-4473807e.webp",
         "consenti-privacy-todo-f8f8c3d7.webp"
       ]
+    },
+    "stayplan": {
+      "title": "Stayplan",
+      "parent": "stayplan",
+      "pages": {
+        "handleiding": {
+          "title": "Handleiding Stayplan",
+          "file": "stayplan/handleiding.html",
+          "hash": "d7a15de12877b6e2cd79993b8136d26eb3f3103f"
+        },
+        "changelog": {
+          "title": "Changelog Stayplan",
+          "file": "stayplan/changelog.html",
+          "hash": "35ba381365b803073c7e29ecf643ab862ed42fed"
+        }
+      },
+      "images": [
+        "stayplan-stayplan-vandaag-4256974a.webp",
+        "stayplan-stayplan-meer-e510619d.webp",
+        "stayplan-stayplan-kortingen-1aaec471.webp",
+        "stayplan-stayplan-codes-ee2b0cf8.webp",
+        "stayplan-stayplan-boeking-6e39cc8a.webp",
+        "stayplan-stayplan-agenda-f1c35d91.webp",
+        "stayplan-stayplan-borg-7a83f8f4.webp",
+        "stayplan-stayplan-schoonmaak-8fad2b70.webp",
+        "stayplan-stayplan-cijfers-15b3d9fc.webp"
+      ]
     }
   }
 }
