@@ -113,12 +113,12 @@
         "handleiding": {
           "title": "Handleiding Stayplan",
           "file": "stayplan/handleiding.html",
-          "hash": "de17fac60242935b4008b27b05ac07059c2e9d12"
+          "hash": "dcf307762408491372ffc54cae92b0d05058a9e2"
         },
         "changelog": {
           "title": "Changelog Stayplan",
           "file": "stayplan/changelog.html",
-          "hash": "bceaa88cd84d2f8e485a7043e6e35edeae6b2788"
+          "hash": "eb6b5df76c49f41ea9800657794a897fd6b1c497"
         }
       },
       "images": [
